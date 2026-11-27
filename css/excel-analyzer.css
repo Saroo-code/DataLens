@@ -1,0 +1,3164 @@
+/* =========================================
+   DATALENS - EXCEL ANALYZER
+   CLEAN & RESPONSIVE CSS
+   ========================================= */
+
+
+/* =========================================
+   GLOBAL SAFETY
+   ========================================= */
+
+.excel-analyzer-page,
+.excel-analyzer-page * {
+    box-sizing: border-box;
+}
+
+#excelAnalysisArea,
+.excel-upload-card,
+.sheet-selector-card,
+.excel-seo-section {
+    min-width: 0;
+}
+
+
+/* =========================================
+   EXCEL UPLOAD CARD
+   ========================================= */
+
+.excel-upload-card {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   EXCEL UPLOAD AREA
+   ========================================= */
+
+.excel-upload-area {
+    width: 100%;
+
+    background: var(--white);
+
+    border: 2px dashed var(--border);
+    border-radius: 22px;
+
+    padding: 55px 30px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.excel-upload-area:hover {
+    border-color: var(--primary);
+    background: #FAFCFF;
+    box-shadow: var(--shadow-sm);
+}
+
+.excel-upload-area.drag-active {
+    border-color: var(--primary);
+    background: #EEF5FF;
+    transform: scale(1.01);
+}
+
+
+/* =========================================
+   UPLOAD ICON
+   ========================================= */
+
+.excel-upload-area .upload-icon {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    font-size: 30px;
+    font-weight: 700;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.excel-upload-area:hover .upload-icon {
+    transform: translateY(-4px);
+    background: var(--cyan-soft);
+}
+
+
+/* =========================================
+   UPLOAD TEXT
+   ========================================= */
+
+.excel-upload-area h2 {
+    margin: 0 0 10px;
+
+    color: var(--text);
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.excel-upload-area p {
+    width: 100%;
+    max-width: 540px;
+
+    margin: 0 auto 24px;
+
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   UPLOAD BUTTON
+   ========================================= */
+
+.excel-upload-area .upload-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+
+    padding: 0 24px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--primary);
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(79, 125, 243, 0.18);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.excel-upload-area .upload-button:hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 24px rgba(79, 125, 243, 0.24);
+}
+
+.excel-upload-area .upload-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   SUPPORTED FILES
+   ========================================= */
+
+.excel-upload-area .supported-files {
+    margin-top: 16px;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+}
+
+.excel-upload-area .supported-files strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   FILE INFO
+   ========================================= */
+
+#excelFileInfo {
+    width: 100%;
+    margin-top: 16px;
+}
+
+
+/* =========================================
+   SHEET SELECTOR
+   ========================================= */
+
+.sheet-selector-card {
+    display: none;
+
+    width: 100%;
+    max-width: 900px;
+
+    margin: 20px auto 0;
+    padding: 20px 22px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+.sheet-selector-card.show {
+    display: block;
+}
+
+.sheet-selector-content {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.sheet-selector-content > div {
+    min-width: 0;
+}
+
+.sheet-selector-content h3 {
+    margin: 0 0 5px;
+
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sheet-selector-content p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   SHEET SELECT
+   ========================================= */
+
+#sheetSelector {
+    width: 220px;
+    min-width: 220px;
+    height: 44px;
+
+    padding: 0 40px 0 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #FFFFFF;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#sheetSelector:hover {
+    border-color: #C8D4E5;
+}
+
+#sheetSelector:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(79, 125, 243, 0.10);
+}
+
+
+/* =========================================
+   MAIN ANALYSIS AREA
+   ========================================= */
+
+#excelAnalysisArea {
+    width: 100%;
+    max-width: 100%;
+
+    margin-left: 0;
+    margin-right: 0;
+
+    overflow: visible;
+}
+
+
+/* =========================================
+   ANALYSIS TITLE
+   ========================================= */
+
+#excelAnalysisArea .analysis-title {
+    width: 100%;
+    max-width: 100%;
+}
+
+#excelAnalysisArea .analysis-title h2,
+#excelAnalysisArea .analysis-title p {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   DATA PREVIEW CARD
+   ========================================= */
+
+#excelAnalysisArea .data-preview-card {
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 24px;
+
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   PREVIEW HEADER
+   ========================================= */
+
+#excelAnalysisArea .preview-header {
+    width: 100%;
+    min-width: 0;
+}
+
+#excelAnalysisArea .preview-sheet-name {
+    margin: 5px 0 0;
+
+    color: var(--text-light);
+
+    font-size: 12px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   ACTUAL DATA TABLE WRAPPER
+   ========================================= */
+
+#excelAnalysisArea .table-wrapper {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* =========================================
+   ACTUAL DATA TABLE
+   ========================================= */
+
+#excelAnalysisArea .data-table {
+    width: 100%;
+
+    min-width: 650px;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+#excelAnalysisArea .data-table th {
+    white-space: nowrap;
+}
+
+#excelAnalysisArea .data-table td {
+    max-width: 260px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================
+   EMPTY TABLE
+   ========================================= */
+
+.excel-empty-message {
+    padding: 30px !important;
+
+    text-align: center;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   DETAILED STATISTICS
+   ========================================= */
+
+.detailed-statistics {
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 55px;
+
+    min-width: 0;
+}
+
+.statistics-table-card {
+    width: 100%;
+    max-width: 100%;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+
+    min-width: 0;
+}
+
+.statistics-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.statistics-table {
+    width: 100%;
+
+    min-width: 760px;
+
+    border-collapse: collapse;
+}
+
+.statistics-table th {
+    padding: 16px 18px;
+
+    background: #F7F9FC;
+
+    color: var(--text-secondary);
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+.statistics-table td {
+    padding: 16px 18px;
+
+    color: var(--text);
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.statistics-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.statistics-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.statistics-table tbody tr:hover {
+    background: #FAFCFF;
+}
+
+
+/* =========================================
+   EMPTY STATISTICS
+   ========================================= */
+
+.statistics-empty {
+    padding: 30px 20px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   CHARTS SECTION
+   ========================================= */
+
+.charts-section {
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 55px;
+
+    min-width: 0;
+}
+
+.chart-card {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 24px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow-sm);
+
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   CHART HEADER
+   ========================================= */
+
+.chart-header {
+    width: 100%;
+    max-width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+
+    min-width: 0;
+}
+
+.chart-header > div {
+    min-width: 0;
+}
+
+.chart-header h3 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.chart-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   CHART SELECTOR
+   ========================================= */
+
+#excelChartColumnSelector {
+    width: 220px;
+    min-width: 220px;
+
+    height: 44px;
+
+    padding: 0 38px 0 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #FFFFFF;
+    color: var(--text);
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#excelChartColumnSelector:hover {
+    border-color: #C8D4E5;
+}
+
+#excelChartColumnSelector:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(79, 125, 243, 0.10);
+}
+
+
+/* =========================================
+   CHART CONTAINER
+   ========================================= */
+
+.chart-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: 360px;
+
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+.chart-container canvas {
+    display: block;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    height: 100% !important;
+}
+
+
+/* =========================================
+   LOADING STATE
+   ========================================= */
+
+.excel-loading {
+    position: relative;
+}
+
+.excel-loading::after {
+    content: "";
+
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    top: 50%;
+    right: 20px;
+
+    margin-top: -9px;
+
+    border: 2px solid rgba(255, 255, 255, 0.45);
+
+    border-top-color: #FFFFFF;
+
+    border-radius: 50%;
+
+    animation: excelSpinner 0.7s linear infinite;
+}
+
+@keyframes excelSpinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   EXCEL SEO SECTION
+   ========================================= */
+
+.excel-seo-section {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 70px auto 20px;
+
+    padding: 40px 0;
+
+    border-top: 1px solid var(--border);
+
+    min-width: 0;
+}
+
+.excel-seo-section h2 {
+    margin: 0 0 18px;
+
+    color: var(--text);
+
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.excel-seo-section h3 {
+    margin: 32px 0 10px;
+
+    color: var(--text);
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.excel-seo-section p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .excel-upload-area {
+        padding: 45px 24px;
+    }
+
+    .sheet-selector-content {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    #sheetSelector {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .chart-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #excelChartColumnSelector {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .excel-upload-card,
+    .sheet-selector-card,
+    #excelAnalysisArea,
+    .detailed-statistics,
+    .charts-section,
+    .chart-card,
+    .statistics-table-card,
+    .excel-seo-section {
+        width: 100%;
+        max-width: 100%;
+    }
+
+
+    /* Upload */
+
+    .excel-upload-area {
+        padding: 38px 18px;
+
+        border-radius: 18px;
+    }
+
+    .excel-upload-area h2 {
+        font-size: 21px;
+    }
+
+    .excel-upload-area p {
+        font-size: 14px;
+    }
+
+    .excel-upload-area .upload-icon {
+        width: 56px;
+        height: 56px;
+
+        font-size: 26px;
+    }
+
+    .excel-upload-area .upload-button {
+        width: 100%;
+    }
+
+
+    /* Sheet selector */
+
+    .sheet-selector-card {
+        padding: 18px;
+    }
+
+    #sheetSelector {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* Data preview */
+
+    #excelAnalysisArea .data-preview-card {
+        width: 100%;
+        max-width: 100%;
+
+        overflow: hidden;
+    }
+
+    #excelAnalysisArea .table-wrapper {
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    #excelAnalysisArea .data-table {
+        min-width: 650px;
+    }
+
+
+    /* Statistics */
+
+    .detailed-statistics {
+        margin-top: 40px;
+    }
+
+    .statistics-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+    }
+
+    .statistics-table {
+        min-width: 720px;
+    }
+
+    .statistics-table th,
+    .statistics-table td {
+        padding: 13px 14px;
+
+        font-size: 13px;
+    }
+
+
+    /* Charts */
+
+    .charts-section {
+        margin-top: 40px;
+    }
+
+    .chart-card {
+        padding: 18px;
+    }
+
+    .chart-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    #excelChartColumnSelector {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .chart-container {
+        width: 100%;
+        height: 280px;
+
+        overflow: hidden;
+    }
+
+
+    /* SEO */
+
+    .excel-seo-section {
+        margin-top: 50px;
+
+        padding-top: 30px;
+    }
+
+    .excel-seo-section h2 {
+        font-size: 24px;
+    }
+
+    .excel-seo-section h3 {
+        font-size: 18px;
+    }
+
+    .excel-seo-section p {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .excel-upload-area {
+        padding: 32px 15px;
+    }
+
+    .excel-upload-area h2 {
+        font-size: 20px;
+    }
+
+    .chart-card {
+        padding: 15px;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .statistics-table {
+        min-width: 680px;
+    }
+}
+.chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.chart-controls select {
+    min-width: 180px;
+}
+
+@media (max-width: 700px) {
+    .chart-controls {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .chart-controls select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+/* =========================================
+   AUTOMATIC DATA INSIGHTS
+========================================= */
+
+.automatic-insights {
+    margin-top: 32px;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.insight-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.insight-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #CBD8EA;
+}
+
+.insight-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    font-size: 19px;
+    font-weight: 700;
+
+    margin-bottom: 14px;
+}
+
+.insight-card h3 {
+    margin: 0 0 8px;
+
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.insight-card p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.insight-highlight {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.insights-empty {
+    grid-column: 1 / -1;
+
+    padding: 28px;
+
+    text-align: center;
+
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================
+   AUTOMATIC DATA INSIGHTS
+========================================= */
+
+.automatic-insights {
+    margin-top: 32px;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.insight-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.insight-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #CBD8EA;
+}
+
+.insight-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    font-size: 19px;
+    font-weight: 700;
+
+    margin-bottom: 14px;
+}
+
+.insight-card h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.insight-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.insight-highlight {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.insights-empty {
+    grid-column: 1 / -1;
+
+    padding: 28px;
+    text-align: center;
+
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================
+   AUTOMATIC DATA INSIGHTS
+========================================= */
+
+.automatic-insights {
+    margin-top: 40px;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.insight-card {
+    background: #FFFFFF;
+    border: 1px solid #E3EAF4;
+    border-radius: 18px;
+    padding: 24px;
+    min-height: 190px;
+    box-shadow: 0 8px 24px rgba(30, 60, 100, 0.06);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.insight-card:hover {
+    transform: translateY(-5px);
+    border-color: #C9D9F5;
+    box-shadow: 0 14px 30px rgba(30, 60, 100, 0.10);
+}
+
+.insight-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #EAF1FF;
+    color: #4F7DF3;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.insight-card h3 {
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.insight-card p {
+    margin: 0;
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.insight-highlight {
+    color: #4F7DF3;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .insights-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .insight-card {
+        min-height: auto;
+    }
+
+}
+/* =========================================
+   CHART CONTROLS
+========================================= */
+
+.chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chart-controls select {
+    min-width: 150px;
+    padding: 11px 14px;
+    border: 1px solid #E3EAF4;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #172033;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.chart-controls select:hover {
+    border-color: #4F7DF3;
+}
+
+.chart-controls select:focus {
+    border-color: #4F7DF3;
+    box-shadow: 0 0 0 3px rgba(79, 125, 243, 0.12);
+}
+
+@media (max-width: 700px) {
+
+    .chart-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chart-controls {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .chart-controls select {
+        width: 100%;
+    }
+
+}
+/* =========================================
+   DATALENS - EXCEL ANALYZER
+========================================= */
+
+
+/* =========================================
+   PAGE CONTAINER
+========================================= */
+
+.excel-page {
+    width: 100%;
+}
+
+
+/* =========================================
+   UPLOAD SECTION
+========================================= */
+
+.excel-upload-section {
+    width: 100%;
+    margin-bottom: 32px;
+}
+
+
+.excel-upload-area {
+    width: 100%;
+    min-height: 230px;
+
+    border: 2px dashed rgba(37, 99, 235, 0.35);
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 40px 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37, 99, 235, 0.05),
+            rgba(124, 58, 237, 0.04)
+        );
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.excel-upload-area:hover {
+
+    border-color:
+        rgba(37, 99, 235, 0.65);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37, 99, 235, 0.08),
+            rgba(124, 58, 237, 0.06)
+        );
+
+    box-shadow:
+        0 12px 35px
+        rgba(37, 99, 235, 0.08);
+
+}
+
+
+.excel-upload-area.drag-over {
+
+    border-color:
+        #2563EB;
+
+    background:
+        rgba(37, 99, 235, 0.10);
+
+    transform:
+        scale(1.01);
+
+    box-shadow:
+        0 15px 40px
+        rgba(37, 99, 235, 0.12);
+
+}
+
+
+/* =========================================
+   UPLOAD CONTENT
+========================================= */
+
+.excel-upload-content {
+    max-width: 620px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+.excel-upload-icon {
+    width: 68px;
+    height: 68px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(37, 99, 235, 0.10);
+
+    color:
+        #2563EB;
+
+    font-size: 30px;
+}
+
+
+.excel-upload-content h2 {
+
+    margin: 0 0 10px;
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    letter-spacing:
+        -0.02em;
+}
+
+
+.excel-upload-content p {
+
+    margin: 0 0 22px;
+
+    color:
+        #64748B;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================
+   UPLOAD BUTTON
+========================================= */
+
+#excelUploadButton {
+
+    border: none;
+
+    border-radius: 11px;
+
+    padding: 12px 22px;
+
+    background:
+        #2563EB;
+
+    color:
+        #FFFFFF;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+
+}
+
+
+#excelUploadButton:hover {
+
+    background:
+        #1D4ED8;
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(37, 99, 235, 0.25);
+
+}
+
+
+#excelUploadButton:active {
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* =========================================
+   FILE INFO
+========================================= */
+
+#excelFileInfo {
+
+    margin-top: 16px;
+
+    padding: 14px 18px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 14px;
+
+    background:
+        rgba(37, 99, 235, 0.06);
+
+    border:
+        1px solid
+        rgba(37, 99, 235, 0.12);
+
+}
+
+
+#excelFileName {
+
+    font-weight: 600;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+}
+
+
+#excelFileStatus {
+
+    color:
+        #64748B;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+#excelErrorMessage {
+
+    margin-top: 15px;
+
+    padding: 13px 16px;
+
+    border-radius: 11px;
+
+    color:
+        #B91C1C;
+
+    background:
+        rgba(220, 38, 38, 0.08);
+
+    border:
+        1px solid
+        rgba(220, 38, 38, 0.16);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================
+   SHEET SELECTOR
+========================================= */
+
+#sheetSelectorCard {
+
+    margin-bottom: 30px;
+
+}
+
+
+.sheet-selector-card {
+
+    padding: 22px;
+
+    border-radius: 16px;
+
+    background:
+        rgba(255, 255, 255, 0.75);
+
+    border:
+        1px solid
+        rgba(100, 116, 139, 0.14);
+
+    box-shadow:
+        0 10px 30px
+        rgba(15, 23, 42, 0.05);
+
+}
+
+
+.sheet-selector-card label {
+
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+#sheetSelector {
+
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 10px 13px;
+
+    border-radius: 10px;
+
+    border:
+        1px solid
+        rgba(100, 116, 139, 0.22);
+
+    background:
+        #FFFFFF;
+
+    color:
+        #334155;
+
+    outline: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+#sheetSelector:focus {
+
+    border-color:
+        #2563EB;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37, 99, 235, 0.10);
+
+}
+
+
+/* =========================================
+   ANALYSIS AREA
+========================================= */
+
+#excelAnalysisArea {
+
+    width: 100%;
+
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.excel-section-title {
+
+    margin-bottom: 20px;
+
+}
+
+
+.excel-section-title h2 {
+
+    margin: 0 0 7px;
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    letter-spacing:
+        -0.02em;
+
+}
+
+
+.excel-section-title p {
+
+    margin: 0;
+
+    color:
+        #64748B;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   OVERVIEW CARDS
+========================================= */
+
+.excel-overview-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 36px;
+
+}
+
+
+.excel-stat-card {
+
+    min-height: 125px;
+
+    padding: 22px;
+
+    border-radius: 17px;
+
+    background:
+        rgba(255, 255, 255, 0.78);
+
+    border:
+        1px solid
+        rgba(100, 116, 139, 0.13);
+
+    box-shadow:
+        0 8px 28px
+        rgba(15, 23, 42, 0.045);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+.excel-stat-card:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 14px 35px
+        rgba(15, 23, 42, 0.08);
+
+}
+
+
+.excel-stat-card .stat-label {
+
+    color:
+        #64748B;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-bottom: 10px;
+
+}
+
+
+.excel-stat-card .stat-value {
+
+    font-size: 30px;
+
+    line-height: 1;
+
+    font-weight: 750;
+
+    color:
+        #0F172A;
+
+}
+
+
+/* =========================================
+   DATA PREVIEW
+========================================= */
+
+.excel-preview-section {
+
+    margin-bottom: 38px;
+
+}
+
+
+.excel-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border-radius: 16px;
+
+    border:
+        1px solid
+        rgba(100, 116, 139, 0.14);
+
+    background:
+        rgba(255, 255, 255, 0.75);
+
+    box-shadow:
+        0 8px 28px
+        rgba(15, 23, 42, 0.045);
+
+}
+
+
+#excelPreviewTable {
+
+    width: 100%;
+
+    min-width: 720px;
+
+    border-collapse:
+        collapse;
+
+}
+
+
+#excelPreviewTable th {
+
+    padding: 14px 16px;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color:
+        #475569;
+
+    background:
+        rgba(100, 116, 139, 0.07);
+
+    border-bottom:
+        1px solid
+        rgba(100, 116, 139, 0.14);
+
+}
+
+
+#excelPreviewTable td {
+
+    padding: 13px 16px;
+
+    font-size: 13px;
+
+    color:
+        #475569;
+
+    border-bottom:
+        1px solid
+        rgba(100, 116, 139, 0.09);
+
+    white-space: nowrap;
+
+}
+
+
+#excelPreviewTable tbody tr:hover {
+
+    background:
+        rgba(37, 99, 235, 0.035);
+
+}
+
+
+#excelPreviewTable tbody tr:last-child td {
+
+    border-bottom:
+        none;
+
+}
+
+
+#excelSheetName {
+
+    font-weight: 700;
+
+}
+
+
+#excelPreviewInfo {
+
+    color:
+        #64748B;
+
+    font-size: 13px;
+
+    margin-top: 10px;
+
+}
+
+
+/* =========================================
+   DETAILED STATISTICS
+========================================= */
+
+#excelDetailedStatistics {
+
+    margin-bottom: 38px;
+
+}
+
+
+#excelStatisticsTable {
+
+    width: 100%;
+
+    min-width: 760px;
+
+    border-collapse:
+        collapse;
+
+}
+
+
+#excelStatisticsTable th {
+
+    padding: 14px 16px;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+    color:
+        #475569;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    background:
+        rgba(100, 116, 139, 0.07);
+
+    border-bottom:
+        1px solid
+        rgba(100, 116, 139, 0.14);
+
+}
+
+
+#excelStatisticsTable td {
+
+    padding: 13px 16px;
+
+    color:
+        #475569;
+
+    font-size: 13px;
+
+    border-bottom:
+        1px solid
+        rgba(100, 116, 139, 0.09);
+
+}
+
+
+#excelStatisticsTable tbody tr:hover {
+
+    background:
+        rgba(37, 99, 235, 0.035);
+
+}
+
+
+/* =========================================
+   AUTOMATIC INSIGHTS
+========================================= */
+
+#excelInsightsSection {
+
+    margin-bottom: 40px;
+
+}
+
+
+#excelInsightsGrid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+}
+
+
+.insight-card {
+
+    position: relative;
+
+    min-height: 145px;
+
+    padding: 22px;
+
+    border-radius: 17px;
+
+    background:
+        rgba(255, 255, 255, 0.78);
+
+    border:
+        1px solid
+        rgba(100, 116, 139, 0.13);
+
+    box-shadow:
+        0 8px 28px
+        rgba(15, 23, 42, 0.045);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+.insight-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 4px;
+
+    background:
+        #2563EB;
+
+}
+
+
+.insight-card:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 14px 35px
+        rgba(15, 23, 42, 0.08);
+
+}
+
+
+.insight-card h3 {
+
+    margin: 0 0 10px;
+
+    color:
+        #0F172A;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+
+.insight-card p {
+
+    margin: 0;
+
+    color:
+        #64748B;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+}
+
+
+/* =========================================
+   CHART SECTION
+========================================= */
+
+#excelChartsSection {
+
+    margin-bottom: 40px;
+
+}
+
+
+.charts-section {
+
+    width: 100%;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255, 255, 255, 0.78);
+
+    border:
+        1px solid
+        rgba(100, 116, 139, 0.14);
+
+    box-shadow:
+        0 10px 32px
+        rgba(15, 23, 42, 0.05);
+
+}
+
+
+.chart-controls {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 16px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.chart-control {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+.chart-control label {
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    color:
+        #475569;
+
+}
+
+
+.chart-control select {
+
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 10px 13px;
+
+    border-radius: 10px;
+
+    border:
+        1px solid
+        rgba(100, 116, 139, 0.22);
+
+    background:
+        #FFFFFF;
+
+    color:
+        #334155;
+
+    outline: none;
+
+}
+
+
+.chart-control select:focus {
+
+    border-color:
+        #2563EB;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37, 99, 235, 0.10);
+
+}
+
+
+/* =========================================
+   CHART CONTAINER
+========================================= */
+
+.chart-container {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 420px;
+
+    padding: 15px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(248, 250, 252, 0.72);
+
+    border:
+        1px solid
+        rgba(100, 116, 139, 0.10);
+
+}
+
+
+#excelDataChart {
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+}
+
+
+/* =========================================
+   CHART DOWNLOAD BUTTONS
+========================================= */
+
+.chart-download-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 18px;
+
+}
+
+
+.download-chart-btn {
+
+    min-height: 42px;
+
+    padding: 10px 17px;
+
+    border-radius: 10px;
+
+    border:
+        1px solid
+        rgba(100, 116, 139, 0.18);
+
+    background:
+        #FFFFFF;
+
+    color:
+        #475569;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+.download-chart-btn:hover {
+
+    background:
+        #F8FAFC;
+
+    border-color:
+        rgba(37, 99, 235, 0.35);
+
+    color:
+        #2563EB;
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 6px 18px
+        rgba(15, 23, 42, 0.07);
+
+}
+
+
+.download-chart-btn:active {
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* =========================================
+   DARK BACKGROUND SUPPORT
+========================================= */
+
+@media (prefers-color-scheme: dark) {
+
+    .excel-upload-area {
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(37, 99, 235, 0.12),
+                rgba(124, 58, 237, 0.08)
+            );
+
+        border-color:
+            rgba(147, 197, 253, 0.25);
+
+    }
+
+
+    .excel-upload-area:hover {
+
+        border-color:
+            rgba(147, 197, 253, 0.50);
+
+    }
+
+
+    .excel-upload-content p,
+    .excel-section-title p,
+    #excelPreviewInfo,
+    .insight-card p,
+    #excelFileStatus {
+
+        color:
+            #CBD5E1;
+
+    }
+
+
+    .sheet-selector-card,
+    .excel-stat-card,
+    .insight-card,
+    .charts-section,
+    .excel-table-wrapper {
+
+        background:
+            rgba(15, 23, 42, 0.78);
+
+        border-color:
+            rgba(148, 163, 184, 0.16);
+
+        box-shadow:
+            0 10px 30px
+            rgba(0, 0, 0, 0.20);
+
+    }
+
+
+    .excel-upload-content h2,
+    .excel-section-title h2,
+    .excel-stat-card .stat-value,
+    .insight-card h3 {
+
+        color:
+            #F8FAFC;
+
+    }
+
+
+    .excel-stat-card .stat-label,
+    .chart-control label {
+
+        color:
+            #CBD5E1;
+
+    }
+
+
+    #sheetSelector,
+    .chart-control select {
+
+        background:
+            #0F172A;
+
+        color:
+            #E2E8F0;
+
+        border-color:
+            rgba(148, 163, 184, 0.22);
+
+    }
+
+
+    #excelPreviewTable th,
+    #excelStatisticsTable th {
+
+        background:
+            rgba(148, 163, 184, 0.08);
+
+        color:
+            #CBD5E1;
+
+        border-color:
+            rgba(148, 163, 184, 0.15);
+
+    }
+
+
+    #excelPreviewTable td,
+    #excelStatisticsTable td {
+
+        color:
+            #CBD5E1;
+
+        border-color:
+            rgba(148, 163, 184, 0.10);
+
+    }
+
+
+    #excelPreviewTable tbody tr:hover,
+    #excelStatisticsTable tbody tr:hover {
+
+        background:
+            rgba(59, 130, 246, 0.08);
+
+    }
+
+
+    .chart-container {
+
+        background:
+            rgba(2, 6, 23, 0.55);
+
+        border-color:
+            rgba(148, 163, 184, 0.12);
+
+    }
+
+
+    .download-chart-btn {
+
+        background:
+            #0F172A;
+
+        color:
+            #CBD5E1;
+
+        border-color:
+            rgba(148, 163, 184, 0.20);
+
+    }
+
+
+    .download-chart-btn:hover {
+
+        background:
+            #1E293B;
+
+        color:
+            #93C5FD;
+
+        border-color:
+            rgba(96, 165, 250, 0.35);
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .excel-overview-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    #excelInsightsGrid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .excel-upload-area {
+
+        min-height: 200px;
+
+        padding:
+            30px 18px;
+
+        border-radius: 16px;
+
+    }
+
+
+    .excel-upload-content h2 {
+
+        font-size: 21px;
+
+    }
+
+
+    .excel-upload-icon {
+
+        width: 58px;
+
+        height: 58px;
+
+        font-size: 25px;
+
+    }
+
+
+    .excel-overview-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 12px;
+
+    }
+
+
+    .excel-stat-card {
+
+        min-height: 105px;
+
+        padding: 17px;
+
+    }
+
+
+    .excel-stat-card .stat-value {
+
+        font-size: 24px;
+
+    }
+
+
+    #excelInsightsGrid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .chart-controls {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .charts-section {
+
+        padding: 18px;
+
+    }
+
+
+    .chart-container {
+
+        height: 330px;
+
+        padding: 8px;
+
+    }
+
+
+    .chart-download-actions {
+
+        justify-content:
+            stretch;
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .download-chart-btn {
+
+        width: 100%;
+
+    }
+
+
+    #excelFileInfo {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 450px) {
+
+    .excel-overview-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .excel-upload-area {
+
+        padding:
+            25px 14px;
+
+    }
+
+
+    .excel-upload-content p {
+
+        font-size: 13px;
+
+    }
+
+
+    .chart-container {
+
+        height: 280px;
+
+    }
+
+}
+/* =========================================
+   DATA DOWNLOAD ACTIONS
+========================================= */
+
+.data-download-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 18px;
+}
+
+.data-action-btn {
+    min-height: 42px;
+}
+
+@media (max-width: 700px) {
+
+    .data-download-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .data-action-btn {
+        width: 100%;
+    }
+
+}
+/* =========================================
+   DATA PREVIEW — PROFESSIONAL SAAS STYLE
+========================================= */
+
+.data-preview-card {
+    padding: 22px 24px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* Preview header */
+.data-preview-card .preview-header {
+    margin-bottom: 16px;
+}
+
+.data-preview-card .preview-header h2,
+.data-preview-card .preview-header h3 {
+    margin-bottom: 5px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.data-preview-card .preview-header p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* Sheet information */
+#excelSheetName {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#excelPreviewInfo {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* Download / Copy buttons */
+#excelDataActions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 16px;
+    flex-wrap: wrap;
+}
+
+.excel-data-action-btn {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #334155;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease;
+}
+
+.excel-data-action-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(37, 99, 235, 0.45);
+    background: rgba(37, 99, 235, 0.06);
+    box-shadow: 0 5px 16px rgba(15, 23, 42, 0.08);
+}
+
+.excel-data-action-btn:active {
+    transform: translateY(0);
+}
+
+.excel-data-action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================
+   TABLE WRAPPER
+========================================= */
+
+.data-preview-card .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.data-preview-card table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    font-size: 13px;
+}
+
+/* Header */
+.data-preview-card thead th {
+    padding: 11px 15px;
+    text-align: left;
+    white-space: nowrap;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(148, 163, 184, 0.08);
+}
+
+/* First header */
+.data-preview-card thead th:first-child {
+    border-top-left-radius: 11px;
+}
+
+/* Last header */
+.data-preview-card thead th:last-child {
+    border-top-right-radius: 11px;
+}
+
+/* Body cells */
+.data-preview-card tbody td {
+    padding: 10px 15px;
+    white-space: nowrap;
+
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Compact row spacing */
+.data-preview-card tbody tr {
+    transition: background 0.15s ease;
+}
+
+/* Row hover */
+.data-preview-card tbody tr:hover {
+    background: rgba(37, 99, 235, 0.045);
+}
+
+/* Remove bottom border from last row */
+.data-preview-card tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.data-preview-card .table-wrapper::-webkit-scrollbar {
+    height: 7px;
+}
+
+.data-preview-card .table-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.data-preview-card .table-wrapper::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+    background: rgba(100, 116, 139, 0.35);
+}
+
+.data-preview-card .table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.55);
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+@media (prefers-color-scheme: dark) {
+
+    .excel-data-action-btn {
+        background: rgba(15, 23, 42, 0.72);
+        color: #e2e8f0;
+        border-color: rgba(148, 163, 184, 0.22);
+    }
+
+    .excel-data-action-btn:hover {
+        background: rgba(37, 99, 235, 0.12);
+        border-color: rgba(96, 165, 250, 0.45);
+    }
+
+    .data-preview-card .table-wrapper {
+        background: rgba(15, 23, 42, 0.25);
+        border-color: rgba(148, 163, 184, 0.18);
+    }
+
+    .data-preview-card thead th {
+        background: rgba(148, 163, 184, 0.07);
+        border-color: rgba(148, 163, 184, 0.18);
+    }
+
+    .data-preview-card tbody td {
+        border-color: rgba(148, 163, 184, 0.11);
+    }
+
+    .data-preview-card tbody tr:hover {
+        background: rgba(59, 130, 246, 0.07);
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .data-preview-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    #excelDataActions {
+        justify-content: flex-start;
+        gap: 7px;
+    }
+
+    .excel-data-action-btn {
+        min-height: 37px;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .data-preview-card table {
+        font-size: 12px;
+    }
+
+    .data-preview-card thead th {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .data-preview-card tbody td {
+        padding: 8px 11px;
+    }
+}
+/* =========================================
+   EXTRA PROFESSIONAL HOVER EFFECTS
+========================================= */
+
+/* Data action buttons */
+.excel-data-action-btn {
+    position: relative;
+    overflow: hidden;
+    transform: translateY(0);
+}
+
+.excel-data-action-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+}
+
+.excel-data-action-btn:hover::before {
+    left: 140%;
+}
+
+.excel-data-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 22px rgba(37, 99, 235, 0.12),
+        0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+/* =========================================
+   TABLE ROW HOVER
+========================================= */
+
+.data-preview-card tbody tr {
+    position: relative;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.data-preview-card tbody tr:hover {
+    background: rgba(37, 99, 235, 0.055);
+    transform: translateX(2px);
+}
+
+/* Cell highlight on row hover */
+.data-preview-card tbody tr:hover td {
+    transition: color 0.2s ease;
+}
+
+.data-preview-card tbody tr:hover td:first-child {
+    font-weight: 600;
+}
+
+/* =========================================
+   TABLE HEADER HOVER
+========================================= */
+
+.data-preview-card thead th {
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.data-preview-card thead th:hover {
+    background: rgba(37, 99, 235, 0.09);
+    color: #2563eb;
+}
+
+/* =========================================
+   SHEET INFO HOVER
+========================================= */
+
+#excelSheetName {
+    transition: color 0.2s ease;
+}
+
+#excelSheetName:hover {
+    color: #2563eb;
+}
+
+/* =========================================
+   SCROLLBAR HOVER
+========================================= */
+
+.data-preview-card .table-wrapper::-webkit-scrollbar-thumb {
+    transition: background 0.2s ease;
+}
+
+.data-preview-card .table-wrapper:hover::-webkit-scrollbar-thumb {
+    background: rgba(37, 99, 235, 0.45);
+}
+
+/* =========================================
+   SMOOTH CARD INTERACTION
+========================================= */
+
+.data-preview-card {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.data-preview-card:hover {
+    box-shadow:
+        0 12px 35px rgba(15, 23, 42, 0.08);
+}
+
+/* Don't move the card on small screens */
+@media (max-width: 700px) {
+
+    .data-preview-card:hover {
+        transform: none;
+    }
+
+    .data-preview-card tbody tr:hover {
+        transform: none;
+    }
+}
+
+/* Accessible keyboard focus and reduced-motion support. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

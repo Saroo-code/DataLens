@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Calculate descriptive statistics including mean, median, mode, variance, and standard deviation with DataLens." name="description"/>
+<meta content="index, follow" name="robots"/>
+<title>Statistical Calculator | DataLens</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/statistical-calculator.css" rel="stylesheet"/>
+<link href="https://your-domain.com/statistical-calculator.html" rel="canonical"/><meta content="website" property="og:type"/><meta content="Statistical Calculator | DataLens" property="og:title"/><meta content="Calculate descriptive statistics including mean, median, mode, variance, and standard deviation with DataLens." property="og:description"/><meta content="https://your-domain.com/statistical-calculator.html" property="og:url"/><meta content="summary" name="twitter:card"/><meta content="Statistical Calculator | DataLens" name="twitter:title"/><meta content="Calculate descriptive statistics including mean, median, mode, variance, and standard deviation with DataLens." name="twitter:description"/></head>
+<body>
+<!-- =========================
+         NAVBAR
+    ========================== -->
+<header class="navbar">
+<div class="nav-container">
+<a class="logo" href="index.html">
+                DataLens
+            </a>
+<nav class="nav-links">
+<a href="index.html">
+                    Home
+                </a>
+<a href="csv-analyzer.html">
+                    CSV Analyzer
+                </a>
+<a href="excel-analyzer.html">
+                    Excel Analyzer
+                </a>
+<a class="active" href="statistical-calculator.html">
+                    Statistical Calculator
+                </a>
+<a href="data-tools.html">Data Tools</a><a href="blog.html">Blog</a><a href="sign-in.html">Sign In</a><a href="sign-up.html">Sign Up</a></nav>
+</div>
+</header>
+<!-- =========================
+         MAIN
+    ========================== -->
+<main class="statistics-page">
+<!-- =========================
+             HERO
+        ========================== -->
+<section class="statistics-hero">
+<span class="hero-badge">
+                Statistical Analysis
+            </span>
+<h1>
+                Statistical Calculator
+            </h1>
+<p>
+                Enter your numerical data and instantly calculate
+                important statistical values.
+            </p>
+</section>
+<!-- =========================
+             CALCULATOR
+        ========================== -->
+<section class="statistics-calculator">
+<!-- =========================
+                 CALCULATOR CARD
+            ========================== -->
+<div class="calculator-card">
+<div class="card-header">
+<div>
+<h2>
+                            Enter Your Data
+                        </h2>
+<p>
+                            Separate numbers using commas, spaces,
+                            or new lines.
+                        </p>
+</div>
+</div>
+<!-- DATA INPUT -->
+<div class="input-group">
+<label for="statisticsInput">
+                        Numerical Data
+                    </label>
+<textarea id="statisticsInput" placeholder="Example: 10, 20, 30, 40, 50" rows="7"></textarea>
+</div>
+<!-- VARIANCE -->
+<div class="variance-option">
+<label for="varianceType">
+                        Variance Type
+                    </label>
+<select id="varianceType">
+<option value="population">
+                            Population
+                        </option>
+<option value="sample">
+                            Sample
+                        </option>
+</select>
+<p>
+                        Population: divide by N   |  
+                        Sample: divide by N - 1
+                    </p>
+</div>
+<!-- ACTIONS -->
+<div class="calculator-actions">
+<button class="primary-btn" id="calculateStatisticsBtn" type="button">
+                        Calculate Statistics
+                    </button>
+<button class="secondary-btn" id="clearStatisticsBtn" type="button">
+                        Clear
+                    </button>
+</div>
+<!-- ERROR -->
+<p aria-live="polite" class="statistics-error" id="statisticsError"></p>
+</div>
+<!-- =========================
+                 RESULTS
+            ========================== -->
+<div class="statistics-results" id="statisticsResults">
+<div class="results-header">
+<div>
+<h2>
+                        Statistical Results
+                    </h2>
+<p>
+                        Your calculated statistics will appear here.
+                    </p>
+</div>
+<!-- RESULTS ACTIONS -->
+<div class="results-actions">
+<button class="copy-results-btn" id="copyStatisticsBtn" type="button">
+                        Copy Results
+                    </button>
+<button class="download-results-btn" id="downloadStatisticsBtn" type="button">
+                        Download CSV
+                    </button>
+<button class="download-pdf-btn" id="downloadStatisticsPDFBtn" type="button">
+                        Download PDF
+                    </button>
+</div>
+</div>
+<!-- =========================
+                 RESULTS GRID
+            ========================== -->
+<div class="results-grid">
+<!-- COUNT -->
+<div class="result-card">
+<span class="result-label">
+                        Count
+                    </span>
+<strong class="result-value" id="resultCount">
+                        —
+                    </strong>
+</div>
+<!-- SUM -->
+<div class="result-card">
+<span class="result-label">
+                        Sum
+                    </span>
+<strong class="result-value" id="resultSum">
+                        —
+                    </strong>
+</div>
+<!-- MEAN -->
+<div class="result-card">
+<span class="result-label">
+                        Mean
+                    </span>
+<strong class="result-value" id="resultMean">
+                        —
+                    </strong>
+</div>
+<!-- MEDIAN -->
+<div class="result-card">
+<span class="result-label">
+                        Median
+                    </span>
+<strong class="result-value" id="resultMedian">
+                        —
+                    </strong>
+</div>
+<!-- MODE -->
+<div class="result-card">
+<span class="result-label">
+                        Mode
+                    </span>
+<strong class="result-value" id="resultMode">
+                        —
+                    </strong>
+</div>
+<!-- MINIMUM -->
+<div class="result-card">
+<span class="result-label">
+                        Minimum
+                    </span>
+<strong class="result-value" id="resultMinimum">
+                        —
+                    </strong>
+</div>
+<!-- MAXIMUM -->
+<div class="result-card">
+<span class="result-label">
+                        Maximum
+                    </span>
+<strong class="result-value" id="resultMaximum">
+                        —
+                    </strong>
+</div>
+<!-- RANGE -->
+<div class="result-card">
+<span class="result-label">
+                        Range
+                    </span>
+<strong class="result-value" id="resultRange">
+                        —
+                    </strong>
+</div>
+<!-- VARIANCE -->
+<div class="result-card">
+<span class="result-label">
+                        Variance
+                    </span>
+<strong class="result-value" id="resultVariance">
+                        —
+                    </strong>
+</div>
+<!-- STANDARD DEVIATION -->
+<div class="result-card">
+<span class="result-label">
+                        Standard Deviation
+                    </span>
+<strong class="result-value" id="resultStandardDeviation">
+                        —
+                    </strong>
+</div>
+</div>
+<!-- =========================
+                 DATA VISUALIZATION
+            ========================== -->
+<section class="visualization-section" id="visualizationSection">
+<!-- SECTION HEADER -->
+<div class="section-header">
+<div>
+<h2>
+                            Data Visualization
+                        </h2>
+<p>
+                            Visualize your statistical data using
+                            interactive charts.
+                        </p>
+</div>
+</div>
+<!-- =========================
+                     CHART CONTROLS
+                ========================== -->
+<div class="chart-controls">
+<button class="chart-type-btn active" data-chart-type="bar" type="button">
+                        Bar Chart
+                    </button>
+<button class="chart-type-btn" data-chart-type="line" type="button">
+                        Line Chart
+                    </button>
+<button class="chart-type-btn" data-chart-type="pie" type="button">
+                        Pie Chart
+                    </button>
+</div>
+<!-- =========================
+                     CHART CARD
+                ========================== -->
+<div class="chart-card">
+<div class="chart-header">
+<div>
+<h3 id="chartTitle">
+                                Bar Chart
+                            </h3>
+<p>
+                                Visual representation of your
+                                entered numerical data.
+                            </p>
+</div>
+<!-- DOWNLOAD CHART -->
+<button class="download-chart-btn" id="downloadChartBtn" type="button">
+                            Download PNG
+                        </button>
+<button class="download-chart-btn" id="downloadChartPDFBtn" type="button">
+                            Download PDF
+                        </button>
+</div>
+<!-- CHART -->
+<div class="chart-wrapper">
+<canvas id="statisticsChart"></canvas>
+</div>
+</div>
+</section>
+</div>
+</section>
+</main>
+<!-- =========================
+         FOOTER
+    ========================== -->
+<footer class="footer">
+<p>
+            © 2026 DataLens. All rights reserved.
+        </p>
+</footer>
+<!-- =========================
+         JAVASCRIPT
+    ========================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/script.js"></script>
+<script src="js/statistical-calculator.js"></script>
+</body>
+</html>

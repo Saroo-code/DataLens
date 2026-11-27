@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Create your DataLens account and start analyzing your data with powerful online data analysis tools." name="description"/>
+<title>Create Account | DataLens</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/sign-up.css" rel="stylesheet"/>
+<meta content="noindex, nofollow" name="robots"/></head>
+<body>
+<!-- Background -->
+<div class="background-grid"></div>
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+<!-- Navbar -->
+<header class="signup-navbar">
+<a class="brand" href="index.html">
+<span class="brand-mark">D</span>
+<span class="brand-name">DataLens</span>
+</a>
+<a class="back-home" href="index.html">
+<span>←</span>
+            Back to Home
+        </a>
+</header>
+<!-- Main -->
+<main class="signup-main">
+<section class="signup-card">
+<!-- Badge -->
+<div class="signup-badge">
+<span class="badge-dot"></span>
+                Start Your Data Journey
+            </div>
+<!-- Header -->
+<div class="signup-header">
+<h1>
+                    Create Your
+                    <span>DataLens</span>
+                    Account
+                </h1>
+<p>
+                    Join DataLens and turn your data into clear,
+                    meaningful insights.
+                </p>
+</div>
+<!-- Form -->
+<p aria-live="polite" class="form-hint" id="authAvailability" role="status">Account registration is not connected yet. Your form data will not be submitted or saved.</p><form aria-label="Create a DataLens account" id="signupForm" novalidate="">
+<!-- Full Name -->
+<div class="form-group">
+<label for="fullName">
+                        Full Name
+                    </label>
+<div class="input-wrapper">
+<span class="input-icon">👤</span>
+<input aria-describedby="nameError" aria-invalid="false" autocomplete="name" id="fullName" maxlength="100" name="fullName" placeholder="Enter your full name" required="True" type="text"/>
+</div>
+<small aria-live="polite" class="error-message" id="nameError" role="alert"></small>
+</div>
+<!-- Email -->
+<div class="form-group">
+<label for="email">
+                        Email Address
+                    </label>
+<div class="input-wrapper">
+<span class="input-icon">✉</span>
+<input aria-describedby="emailError" aria-invalid="false" autocomplete="email" id="email" maxlength="254" name="email" placeholder="you@example.com" required="True" type="email"/>
+</div>
+<small aria-live="polite" class="error-message" id="emailError" role="alert"></small>
+</div>
+<!-- Password -->
+<div class="form-group">
+<label for="password">
+                        Password
+                    </label>
+<div class="input-wrapper password-wrapper">
+<span class="input-icon">🔒</span>
+<input aria-describedby="strengthText passwordError" aria-invalid="false" autocomplete="new-password" id="password" name="password" placeholder="Create a password" required="True" type="password"/>
+<button aria-label="Show password" class="password-toggle" id="passwordToggle" type="button">
+<span id="passwordEye">👁</span>
+</button>
+</div>
+<div class="password-strength">
+<div class="strength-bar">
+<span id="strengthProgress"></span>
+</div>
+<span id="strengthText">
+                            Use at least 8 characters
+                        </span>
+</div>
+<small aria-live="polite" class="error-message" id="passwordError" role="alert"></small>
+</div>
+<!-- Confirm Password -->
+<div class="form-group">
+<label for="confirmPassword">
+                        Confirm Password
+                    </label>
+<div class="input-wrapper password-wrapper">
+<span class="input-icon">🔐</span>
+<input aria-describedby="confirmPasswordError" aria-invalid="false" autocomplete="new-password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required="True" type="password"/>
+<button aria-label="Show confirm password" class="password-toggle" id="confirmPasswordToggle" type="button">
+<span id="confirmPasswordEye">👁</span>
+</button>
+</div>
+<small aria-live="polite" class="error-message" id="confirmPasswordError" role="alert"></small>
+</div>
+<!-- Terms -->
+<div class="terms-row">
+<label class="custom-checkbox">
+<input aria-describedby="termsError" id="terms" required="True" type="checkbox"/>
+<span class="checkmark"></span>
+<span class="terms-text">I acknowledge that the Terms &amp; Privacy pages are not yet published.</span>
+</label>
+</div>
+<small aria-live="polite" class="error-message" id="termsError" role="alert"></small><small class="form-hint" id="termsAvailability">Public registration must remain disabled until the legal pages and authentication backend are available.</small>
+<!-- Form Message -->
+<div aria-atomic="true" aria-live="polite" class="form-message" id="formMessage" role="status"></div>
+<!-- Button -->
+<button class="signup-button" id="signupButton" type="submit">
+<span id="buttonText">
+                        Create Account
+                    </span>
+<span class="button-arrow">
+                        →
+                    </span>
+<span class="button-loader" id="buttonLoader"></span>
+</button>
+</form><section aria-labelledby="verificationHeading" class="verification-note"><h2 id="verificationHeading">Email verification</h2><p>Verification status cannot be checked yet. After backend integration, this area will display verification-required, verified, or expired-link states.</p><button aria-disabled="true" disabled="True" type="button">Resend verification email (backend required)</button></section>
+<!-- Divider -->
+<div class="divider">
+<span>Already have an account?</span>
+</div>
+<!-- Sign In -->
+<a class="signin-button" href="sign-in.html">
+                Sign In to DataLens
+                <span>→</span>
+</a>
+<!-- Security -->
+<div class="security-note">
+<span class="security-icon">🛡</span>
+<div>
+<strong>Your data matters</strong>
+<p>Authentication is not connected yet. This form will not create or store an account.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="signup-footer">
+<p>
+            © 2026 DataLens. All rights reserved.
+        </p>
+<div class="footer-links"><a href="index.html">Home</a><a href="data-tools.html">Data Tools</a><a href="blog.html">Blog</a></div>
+</footer>
+<script src="js/sign-up.js"></script>
+</body>
+</html>

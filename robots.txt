@@ -1,0 +1,6 @@
+# Public pages and assets remain crawlable. Account pages use noindex meta directives.
+User-agent: *
+Allow: /
+
+# Replace the placeholder with the verified production domain before deployment.
+Sitemap: https://datalens-neon.vercel.app/sitemap.xml

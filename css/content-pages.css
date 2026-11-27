@@ -1,0 +1,23 @@
+/* Shared styles for DataLens resource pages */
+.content-page { min-height: 65vh; padding: 64px 0 90px; }
+.content-hero { text-align: center; max-width: 760px; margin: 0 auto 42px; }
+.content-eyebrow { display: inline-block; margin-bottom: 14px; color: #4772d5; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.content-hero h1 { margin: 0 0 14px; color: #172033; font-size: clamp(32px, 5vw, 48px); line-height: 1.15; }
+.content-hero p { color: #667085; font-size: 16px; line-height: 1.75; }
+.content-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.content-card, .blog-empty-state { padding: 30px; border: 1px solid #e3eaf4; border-radius: 18px; background: #fff; box-shadow: 0 12px 35px rgba(48,76,120,.07); }
+.content-card-icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 20px; border-radius: 14px; background: #eaf1ff; color: #4f7df3; font-size: 15px; font-weight: 800; }
+.content-card h2, .blog-empty-state h2 { margin: 0 0 10px; color: #172033; font-size: 21px; }
+.content-card p, .blog-empty-state p { margin: 0 0 22px; color: #667085; font-size: 14px; line-height: 1.75; }
+.content-card-link { display: inline-flex; gap: 8px; align-items: center; color: #3e68d8; font-size: 14px; font-weight: 700; }
+.content-card-link:hover { color: #254fb9; }
+.blog-empty-state { max-width: 620px; margin: 0 auto; text-align: center; }
+.blog-empty-state .content-card-icon { margin-left: auto; margin-right: auto; }
+.content-footer { padding: 28px 0; border-top: 1px solid #e3eaf4; background: #fff; }
+.content-footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+.content-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.content-footer nav a, .content-footer p { color: #667085; font-size: 12px; }
+.content-footer nav a:hover { color: #4f7df3; }
+@media (max-width: 800px) { .content-card-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .content-page { padding: 44px 0 60px; } .content-card-grid { grid-template-columns: 1fr; } .content-card, .blog-empty-state { padding: 24px; } .content-footer-inner { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }

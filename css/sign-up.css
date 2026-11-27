@@ -1,0 +1,1159 @@
+/* =========================================
+   DATALENS SIGN UP
+   ========================================= */
+
+:root {
+    --bg: #020617;
+    --bg-soft: #0f172a;
+
+    --card: rgba(15, 23, 42, 0.78);
+    --border: rgba(148, 163, 184, 0.16);
+
+    --text: #f8fafc;
+    --muted: #94a3b8;
+
+    --primary: #2563eb;
+    --primary-light: #60a5fa;
+
+    --danger: #f87171;
+    --success: #34d399;
+
+    --input-bg: rgba(2, 6, 23, 0.62);
+
+    --shadow:
+        0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================
+   RESET
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family: "Inter", sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(37, 99, 235, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(96, 165, 250, 0.08),
+            transparent 30%
+        ),
+        var(--bg);
+
+    overflow-x: hidden;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   BACKGROUND
+   ========================================= */
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.18;
+
+    background-image:
+        linear-gradient(
+            rgba(148, 163, 184, 0.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(148, 163, 184, 0.045) 1px,
+            transparent 1px
+        );
+
+    background-size: 55px 55px;
+}
+
+
+.background-glow {
+    position: fixed;
+
+    width: 450px;
+    height: 450px;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    pointer-events: none;
+
+    opacity: 0.18;
+}
+
+
+.glow-one {
+    top: -220px;
+    left: -150px;
+
+    background: #2563eb;
+}
+
+
+.glow-two {
+    right: -200px;
+    bottom: -250px;
+
+    background: #1d4ed8;
+}
+
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.signup-navbar {
+    position: relative;
+    z-index: 10;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 6%;
+
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+
+    background: rgba(2, 6, 23, 0.68);
+
+    backdrop-filter: blur(18px);
+}
+
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-weight: 800;
+    font-size: 20px;
+}
+
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #60a5fa
+        );
+
+    box-shadow:
+        0 8px 25px rgba(37, 99, 235, 0.3);
+
+    color: white;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    transition: 0.3s ease;
+}
+
+
+.brand:hover .brand-mark {
+    transform: rotate(-5deg) scale(1.06);
+
+    box-shadow:
+        0 10px 30px rgba(37, 99, 235, 0.45);
+}
+
+
+.brand-name {
+    letter-spacing: -0.4px;
+}
+
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+
+.back-home span {
+    transition: transform 0.25s ease;
+}
+
+
+.back-home:hover {
+    color: white;
+}
+
+
+.back-home:hover span {
+    transform: translateX(-4px);
+}
+
+
+/* =========================================
+   MAIN
+   ========================================= */
+
+.signup-main {
+    position: relative;
+    z-index: 2;
+
+    min-height: calc(100vh - 150px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 65px 20px;
+}
+
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.signup-card {
+    width: 100%;
+    max-width: 510px;
+
+    padding: 42px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 23, 42, 0.88),
+            rgba(15, 23, 42, 0.68)
+        );
+
+    backdrop-filter: blur(25px);
+
+    box-shadow: var(--shadow);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.signup-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 10%;
+
+    width: 80%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(96, 165, 250, 0.65),
+            transparent
+        );
+}
+
+
+/* =========================================
+   BADGE
+   ========================================= */
+
+.signup-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 12px;
+
+    border-radius: 999px;
+
+    border: 1px solid rgba(96, 165, 250, 0.16);
+
+    background: rgba(37, 99, 235, 0.08);
+
+    color: #bfdbfe;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.badge-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #60a5fa;
+
+    box-shadow:
+        0 0 10px rgba(96, 165, 250, 0.7);
+}
+
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.signup-header {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+
+.signup-header h1 {
+    font-size: clamp(30px, 5vw, 40px);
+
+    line-height: 1.12;
+
+    letter-spacing: -1.5px;
+
+    margin-bottom: 12px;
+}
+
+
+.signup-header h1 span {
+    background:
+        linear-gradient(
+            90deg,
+            #60a5fa,
+            #2563eb
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+
+.signup-header p {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    max-width: 410px;
+}
+
+
+/* =========================================
+   FORM
+   ========================================= */
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #e2e8f0;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.input-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+
+.input-icon {
+    position: absolute;
+
+    left: 15px;
+
+    font-size: 15px;
+
+    opacity: 0.7;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+
+.input-wrapper input {
+    width: 100%;
+
+    height: 51px;
+
+    padding: 0 15px 0 45px;
+
+    border: 1px solid rgba(148, 163, 184, 0.15);
+
+    border-radius: 12px;
+
+    outline: none;
+
+    background: var(--input-bg);
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+
+.input-wrapper input::placeholder {
+    color: #64748b;
+}
+
+
+.input-wrapper input:focus {
+    border-color: rgba(96, 165, 250, 0.65);
+
+    background: rgba(2, 6, 23, 0.8);
+
+    box-shadow:
+        0 0 0 4px rgba(37, 99, 235, 0.10);
+}
+
+
+/* =========================================
+   PASSWORD
+   ========================================= */
+
+.password-wrapper input {
+    padding-right: 52px;
+}
+
+
+.password-toggle {
+    position: absolute;
+
+    right: 8px;
+
+    width: 38px;
+    height: 38px;
+
+    border: 0;
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: #94a3b8;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.password-toggle:hover {
+    background: rgba(148, 163, 184, 0.08);
+
+    color: white;
+}
+
+
+/* =========================================
+   PASSWORD STRENGTH
+   ========================================= */
+
+.password-strength {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 8px;
+}
+
+
+.strength-bar {
+    flex: 1;
+
+    height: 4px;
+
+    overflow: hidden;
+
+    border-radius: 99px;
+
+    background: rgba(148, 163, 184, 0.12);
+}
+
+
+.strength-bar span {
+    display: block;
+
+    width: 0;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: #64748b;
+
+    transition:
+        width 0.3s ease,
+        background 0.3s ease;
+}
+
+
+#strengthText {
+    min-width: 125px;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    text-align: right;
+}
+
+
+/* =========================================
+   ERRORS
+   ========================================= */
+
+.error-message {
+    display: block;
+
+    min-height: 16px;
+
+    margin-top: 5px;
+
+    color: var(--danger);
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   TERMS
+   ========================================= */
+
+.terms-row {
+    margin-top: 2px;
+}
+
+
+.custom-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    cursor: pointer;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+.custom-checkbox input {
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+.checkmark {
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    margin-top: 1px;
+
+    border: 1px solid rgba(148, 163, 184, 0.3);
+
+    border-radius: 5px;
+
+    background: rgba(2, 6, 23, 0.5);
+
+    transition: 0.2s ease;
+
+    position: relative;
+}
+
+
+.custom-checkbox input:checked + .checkmark {
+    border-color: #2563eb;
+
+    background: #2563eb;
+}
+
+
+.custom-checkbox input:checked + .checkmark::after {
+    content: "✓";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -53%);
+
+    color: white;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.terms-text a {
+    color: #60a5fa;
+
+    font-weight: 600;
+}
+
+
+.terms-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   MESSAGE
+   ========================================= */
+
+.form-message {
+    display: none;
+
+    margin: 15px 0;
+
+    padding: 11px 13px;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+.form-message.success {
+    display: block;
+
+    border: 1px solid rgba(52, 211, 153, 0.2);
+
+    background: rgba(52, 211, 153, 0.08);
+
+    color: #6ee7b7;
+}
+
+
+.form-message.error {
+    display: block;
+
+    border: 1px solid rgba(248, 113, 113, 0.2);
+
+    background: rgba(248, 113, 113, 0.08);
+
+    color: #fca5a5;
+}
+
+
+/* =========================================
+   SIGN UP BUTTON
+   ========================================= */
+
+.signup-button {
+    position: relative;
+
+    width: 100%;
+    height: 52px;
+
+    margin-top: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: 0;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.signup-button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.16),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.6s ease;
+}
+
+
+.signup-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 15px 32px rgba(37, 99, 235, 0.34);
+}
+
+
+.signup-button:hover::before {
+    left: 140%;
+}
+
+
+.button-arrow {
+    font-size: 17px;
+
+    transition: transform 0.25s ease;
+}
+
+
+.signup-button:hover .button-arrow {
+    transform: translateX(4px);
+}
+
+
+.signup-button.loading {
+    pointer-events: none;
+
+    opacity: 0.8;
+}
+
+
+.signup-button.loading .button-arrow,
+.signup-button.loading #buttonText {
+    display: none;
+}
+
+
+.button-loader {
+    display: none;
+
+    width: 19px;
+    height: 19px;
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+
+    border-top-color: white;
+
+    border-radius: 50%;
+
+    animation: spin 0.7s linear infinite;
+}
+
+
+.signup-button.loading .button-loader {
+    display: block;
+}
+
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   DIVIDER
+   ========================================= */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin: 27px 0 17px;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+}
+
+
+.divider::before,
+.divider::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: rgba(148, 163, 184, 0.12);
+}
+
+
+/* =========================================
+   SIGN IN
+   ========================================= */
+
+.signin-button {
+    width: 100%;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid rgba(148, 163, 184, 0.15);
+
+    border-radius: 11px;
+
+    background: rgba(148, 163, 184, 0.035);
+
+    color: #e2e8f0;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+
+.signin-button span {
+    transition: transform 0.25s ease;
+}
+
+
+.signin-button:hover {
+    border-color: rgba(96, 165, 250, 0.3);
+
+    background: rgba(37, 99, 235, 0.08);
+
+    color: white;
+}
+
+
+.signin-button:hover span {
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   SECURITY
+   ========================================= */
+
+.security-note {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    margin-top: 22px;
+
+    padding: 13px;
+
+    border: 1px solid rgba(148, 163, 184, 0.08);
+
+    border-radius: 11px;
+
+    background: rgba(2, 6, 23, 0.3);
+}
+
+
+.security-icon {
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 8px;
+
+    background: rgba(37, 99, 235, 0.10);
+
+    font-size: 14px;
+}
+
+
+.security-note strong {
+    display: block;
+
+    margin-bottom: 2px;
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+}
+
+
+.security-note p {
+    color: #64748b;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.signup-footer {
+    position: relative;
+    z-index: 2;
+
+    padding: 20px 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-top: 1px solid rgba(148, 163, 184, 0.07);
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+
+.footer-links {
+    display: flex;
+    gap: 18px;
+}
+
+
+.footer-links a {
+    transition: 0.2s ease;
+}
+
+
+.footer-links a:hover {
+    color: #cbd5e1;
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .signup-navbar {
+        padding: 18px 5%;
+    }
+
+
+    .brand {
+        font-size: 18px;
+    }
+
+
+    .brand-mark {
+        width: 31px;
+        height: 31px;
+    }
+
+
+    .back-home {
+        font-size: 12px;
+    }
+
+
+    .signup-main {
+        padding: 35px 15px;
+    }
+
+
+    .signup-card {
+        padding: 28px 21px;
+
+        border-radius: 20px;
+    }
+
+
+    .signup-header h1 {
+        font-size: 29px;
+    }
+
+
+    .signup-header p {
+        font-size: 13px;
+    }
+
+
+    .signup-footer {
+        flex-direction: column;
+
+        gap: 10px;
+
+        text-align: center;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .back-home span {
+        display: none;
+    }
+
+
+    .signup-card {
+        padding: 24px 17px;
+    }
+
+
+    .password-strength {
+        display: block;
+    }
+
+
+    #strengthText {
+        display: block;
+
+        margin-top: 5px;
+
+        text-align: left;
+    }
+
+}
+
+/* Part 2: registration is intentionally unavailable until backend integration */
+.form-hint {
+    display: block;
+    margin: 8px 0;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.55;
+}
+#authAvailability {
+    padding: 11px 13px;
+    border: 1px solid #dbe7fb;
+    border-radius: 10px;
+    background: #f2f7ff;
+    color: #385b91;
+}
+#termsAvailability { margin-top: 7px; }
+.password-toggle:focus-visible,
+.signup-button:focus-visible,
+.signin-button:focus-visible {
+    outline: 2px solid #4f7df3;
+    outline-offset: 3px;
+}
+
+.verification-note {
+    margin-top: 18px;
+    padding: 15px;
+    border: 1px solid #dbe7fb;
+    border-radius: 12px;
+    background: #f2f7ff;
+}
+.verification-note h2 { margin: 0 0 6px; color: #344054; font-size: 14px; }
+.verification-note p { margin: 0 0 10px; color: #667085; font-size: 12px; line-height: 1.55; }
+.verification-note button { padding: 8px 11px; border: 1px solid #d0d9e7; border-radius: 8px; background: #e9eef6; color: #667085; font: inherit; font-size: 11px; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }

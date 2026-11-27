@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DataLens — Smart Data Analysis &amp; Visualization</title>
+<meta content="DataLens helps you analyze CSV and Excel files, visualize data, and understand your numbers with browser-based tools." name="description"/>
+<meta content="data analysis tool, CSV analyzer, Excel analyzer, data visualization, online data analysis, free data analyzer, data insights" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://your-domain.com/" rel="canonical"/>
+<!-- Favicon -->
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Open Graph -->
+<meta content="DataLens — Smart Data Analysis &amp; Visualization" property="og:title"/>
+<meta content="DataLens helps you analyze CSV and Excel files, visualize data, and understand your numbers with browser-based tools." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://your-domain.com/" property="og:url"/>
+<!-- Theme -->
+<meta content="#F5F9FF" name="theme-color"/>
+<link href="css/style.css" rel="stylesheet"/>
+<!-- CSV Parser -->
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<!-- Excel Parser -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<meta content="summary" name="twitter:card"/><meta content="DataLens — Smart Data Analysis &amp; Visualization" name="twitter:title"/><meta content="DataLens helps you analyze CSV and Excel files, visualize data, and understand your numbers with browser-based tools." name="twitter:description"/></head>
+<body>
+<!-- =========================================
+         NAVBAR
+    ========================================== -->
+<header class="navbar">
+<div class="container nav-container">
+<a class="logo" href="index.html">
+<span class="logo-icon">
+<span></span>
+<span></span>
+<span></span>
+</span>
+<span>DataLens</span>
+</a>
+<nav class="nav-menu">
+<a class="active" href="index.html">
+                    Home
+                </a>
+<a href="csv-analyzer.html">
+                    CSV Analyzer
+                </a>
+<a href="excel-analyzer.html">
+                    Excel Analyzer
+                </a>
+<a href="statistical-calculator.html">
+Statistical Calculator</a>
+<a href="data-tools.html">
+                    Data Tools
+                </a>
+<a href="blog.html">
+                    Blog
+                </a>
+</nav>
+<div class="nav-actions">
+<a class="sign-in" href="sign-in.html">
+                    Sign In
+                </a>
+<a class="get-started" href="#upload">
+                    Get Started
+                </a>
+<a class="sign-up" href="sign-up.html">
+                    Sign Up
+                </a>
+</div>
+<button aria-label="Open navigation menu" class="menu-toggle">
+                ☰
+            </button>
+</div>
+</header>
+<!-- =========================================
+         HERO
+    ========================================== -->
+<main>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-content">
+<div class="hero-badge">
+<span class="badge-dot"></span>
+                        AI-Powered Data Analysis
+                    </div>
+<h1>
+                        Turn Your Data Into
+                        <span class="gradient-text">
+                            Clear Insights
+                        </span>
+</h1>
+<p class="hero-description">
+                        Upload your CSV or Excel file and transform
+                        complex data into understandable statistics,
+                        visualizations, and meaningful insights.
+                    </p>
+<div class="hero-buttons">
+<a class="primary-button" href="#upload">
+                            Upload Your Data
+                            <span>→</span>
+</a>
+<a class="secondary-button" href="#features">
+                            Explore Features
+                        </a>
+</div>
+<p class="file-types">
+                        Supports CSV • XLS • XLSX
+                    </p>
+</div>
+<!-- Dashboard Preview -->
+<div class="dashboard-wrapper">
+<div class="dashboard-glow"></div>
+<div class="dashboard">
+<div class="dashboard-top">
+<div class="dashboard-title">
+<span class="mini-logo">
+                                    DL
+                                </span>
+
+                                Sales Analytics
+
+                            </div>
+<span class="dashboard-menu">
+                                ⋯
+                            </span>
+</div>
+<div class="dashboard-content">
+<div class="dashboard-header">
+<h3>
+                                    Overview
+                                </h3>
+<span class="date-pill">
+                                    Last 30 Days
+                                </span>
+</div>
+<!-- Stats -->
+<div class="stats-grid">
+<div class="stat-card">
+<span class="stat-label">
+                                        Total Sales
+                                    </span>
+<span class="stat-value">
+                                        48.2K
+                                    </span>
+<span class="stat-change">
+                                        +12.4%
+                                    </span>
+</div>
+<div class="stat-card">
+<span class="stat-label">
+                                        Orders
+                                    </span>
+<span class="stat-value">
+                                        1,284
+                                    </span>
+<span class="stat-change">
+                                        +8.7%
+                                    </span>
+</div>
+<div class="stat-card">
+<span class="stat-label">
+                                        Customers
+                                    </span>
+<span class="stat-value">
+                                        842
+                                    </span>
+<span class="stat-change">
+                                        +5.2%
+                                    </span>
+</div>
+</div>
+<!-- Chart -->
+<div class="chart-card">
+<div class="chart-title">
+<strong>
+                                        Revenue Overview
+                                    </strong>
+<span>
+                                        Monthly
+                                    </span>
+</div>
+<div class="chart">
+<span class="bar"></span>
+<span class="bar"></span>
+<span class="bar"></span>
+<span class="bar"></span>
+<span class="bar"></span>
+<span class="bar"></span>
+<span class="bar"></span>
+</div>
+</div>
+<!-- Bottom -->
+<div class="dashboard-bottom">
+<div class="data-card">
+<h4>
+                                        Data Quality
+                                    </h4>
+<div class="progress-row">
+<div class="progress-info">
+<span>Complete</span>
+<span>94%</span>
+</div>
+<div class="progress">
+<span style="width:94%"></span>
+</div>
+</div>
+<div class="progress-row">
+<div class="progress-info">
+<span>Clean</span>
+<span>89%</span>
+</div>
+<div class="progress">
+<span style="width:89%"></span>
+</div>
+</div>
+</div>
+<div class="data-card">
+<h4>
+                                        Dataset
+                                    </h4>
+<div class="progress-row">
+<div class="progress-info">
+<span>Rows</span>
+<span>12,450</span>
+</div>
+<div class="progress">
+<span style="width:78%"></span>
+</div>
+</div>
+<div class="progress-row">
+<div class="progress-info">
+<span>Columns</span>
+<span>18</span>
+</div>
+<div class="progress">
+<span style="width:62%"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- =========================================
+             TRUST
+        ========================================== -->
+<section class="trust-section">
+<div class="container">
+<div class="trust-inner">
+<div class="trust-item">
+<span class="trust-check">✓</span>
+                        Simple to use
+                    </div>
+<div class="trust-item">
+<span class="trust-check">✓</span>
+                        Powerful analytics
+                    </div>
+<div class="trust-item">
+<span class="trust-check">✓</span>
+                        Beautiful visualizations
+                    </div>
+<div class="trust-item">
+<span class="trust-check">✓</span>
+                        Beginner friendly
+                    </div>
+</div>
+</div>
+</section>
+<!-- =========================================
+             UPLOAD
+        ========================================== -->
+<section class="upload-section" id="upload">
+<div class="container">
+<div class="section-heading">
+<span class="section-label">
+                        Start Analyzing
+                    </span>
+<h2>
+                        Upload Your Dataset
+                    </h2>
+<p>
+                        Start with your CSV or Excel file and
+                        let DataLens turn your raw data into
+                        useful information.
+                    </p>
+</div>
+<div class="upload-box">
+<div class="upload-icon">
+                        ↑
+                    </div>
+<h3>
+                        Drop your file here
+                    </h3>
+<p>
+                        or select a file from your computer
+                    </p>
+<button class="upload-button" onclick="document.getElementById('fileInput').click()" type="button">
+                        Choose File
+                    </button>
+<input accept=".csv,.xls,.xlsx" hidden="" id="fileInput" type="file"/>
+<div class="upload-formats">
+                        CSV, XLS and XLSX files supported
+                    </div>
+</div>
+</div>
+</section>
+<!-- =========================================
+     BUSINESS AI DASHBOARD
+========================================= -->
+<section class="business-dashboard-section" id="business-dashboard" style="display: none;">
+<div class="container">
+<div class="section-heading">
+<span class="section-label">
+                Business AI
+            </span>
+<h2>
+                Business Performance Dashboard
+            </h2>
+<p>
+                DataLens automatically detects important
+                business metrics from your uploaded dataset.
+            </p>
+</div>
+<!-- =========================================
+             DETECTION STATUS
+        ========================================== -->
+<div class="business-detection-card">
+<div class="detection-icon">
+                ✦
+            </div>
+<div class="detection-content">
+<strong>
+                    Business Data Detected
+                </strong>
+<p id="businessDetectionText">
+                    Analyzing your dataset...
+                </p>
+</div>
+<span class="detection-status" id="businessDetectionStatus">
+                Ready
+            </span>
+</div>
+<!-- =========================================
+             KPI CARDS
+        ========================================== -->
+<div class="business-kpi-grid">
+<!-- Revenue -->
+<div class="business-kpi-card">
+<div class="kpi-top">
+<span class="kpi-label">
+                        Revenue
+                    </span>
+<span aria-label="Currency value" class="kpi-icon">
+                        ¤
+                    </span>
+</div>
+<div class="kpi-value" id="businessRevenue">
+                    —
+                </div>
+<div class="kpi-description" id="businessRevenueInfo">
+                    Revenue detected from your data
+                </div>
+</div>
+<!-- Orders -->
+<div class="business-kpi-card">
+<div class="kpi-top">
+<span class="kpi-label">
+                        Orders
+                    </span>
+<span class="kpi-icon">
+                        #
+                    </span>
+</div>
+<div class="kpi-value" id="businessOrders">
+                    —
+                </div>
+<div class="kpi-description" id="businessOrdersInfo">
+                    Total orders detected
+                </div>
+</div>
+<!-- Profit -->
+<div class="business-kpi-card">
+<div class="kpi-top">
+<span class="kpi-label">
+                        Profit
+                    </span>
+<span class="kpi-icon">
+                        ↑
+                    </span>
+</div>
+<div class="kpi-value" id="businessProfit">
+                    —
+                </div>
+<div class="kpi-description" id="businessProfitInfo">
+                    Profit detected from your data
+                </div>
+</div>
+<!-- Customers -->
+<div class="business-kpi-card">
+<div class="kpi-top">
+<span class="kpi-label">
+                        Customers
+                    </span>
+<span class="kpi-icon">
+                        ◉
+                    </span>
+</div>
+<div class="kpi-value" id="businessCustomers">
+                    —
+                </div>
+<div class="kpi-description" id="businessCustomersInfo">
+                    Unique customers detected
+                </div>
+</div>
+<!-- Average Order Value -->
+<div class="business-kpi-card">
+<div class="kpi-top">
+<span class="kpi-label">
+                        Avg. Order Value
+                    </span>
+<span class="kpi-icon">
+                        ◫
+                    </span>
+</div>
+<div class="kpi-value" id="businessAverageOrder">
+                    —
+                </div>
+<div class="kpi-description" id="businessAverageOrderInfo">
+                    Average revenue per order
+                </div>
+</div>
+</div>
+<!-- =========================================
+             DETECTED BUSINESS FIELDS
+        ========================================== -->
+<div class="detected-fields-card">
+<div class="detected-fields-header">
+<div>
+<span class="section-label">
+                        Data Detection
+                    </span>
+<h3>
+                        Detected Business Fields
+                    </h3>
+</div>
+<span class="detected-column-count" id="detectedColumnCount">
+                    0 fields
+                </span>
+</div>
+<div class="detected-fields-list" id="detectedFieldsList">
+<!-- JavaScript will insert detected fields here -->
+</div>
+</div>
+<!-- =========================================
+     BUSINESS ANALYTICS CHARTS
+========================================= -->
+<div class="business-charts-section">
+<div class="business-charts-header">
+<div>
+<span class="section-label">
+                Business Analytics
+            </span>
+<h3>
+                Performance Overview
+            </h3>
+<p>
+                Explore revenue, orders, and profit
+                trends from your uploaded data.
+            </p>
+</div>
+<div class="chart-period-badge">
+            Live Data
+        </div>
+</div>
+<!-- Revenue Chart -->
+<div class="business-chart-card">
+<div class="business-chart-header">
+<div>
+<h4>
+                    Revenue Trend
+                </h4>
+<span>
+                    Revenue performance over time
+                </span>
+</div>
+<div aria-label="Currency value" class="chart-metric-icon">
+                ¤
+            </div>
+</div>
+<div class="business-chart-container">
+<canvas id="revenueChart"></canvas>
+</div>
+</div>
+<!-- Orders + Profit -->
+<div class="business-chart-grid">
+<!-- Orders -->
+<div class="business-chart-card">
+<div class="business-chart-header">
+<div>
+<h4>
+                        Orders Trend
+                    </h4>
+<span>
+                        Orders over time
+                    </span>
+</div>
+<div class="chart-metric-icon">
+                    #
+                </div>
+</div>
+<div class="business-chart-container small">
+<canvas id="ordersChart"></canvas>
+</div>
+</div>
+<!-- Profit -->
+<div class="business-chart-card">
+<div class="business-chart-header">
+<div>
+<h4>
+                        Profit Trend
+                    </h4>
+<span>
+                        Profit performance over time
+                    </span>
+</div>
+<div class="chart-metric-icon">
+                    ↑
+                </div>
+</div>
+<div class="business-chart-container small">
+<canvas id="profitChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+<!-- =========================================
+     BUSINESS PROBLEMS DETECTION
+========================================= -->
+<div class="business-problems-section">
+<div class="business-problems-header">
+<div>
+<span class="section-label">
+                AI Detection
+            </span>
+<h3>
+                Business Problems Detected
+            </h3>
+<p>
+                DataLens automatically scans your data
+                for potential business problems.
+            </p>
+</div>
+<div class="problems-count" id="businessProblemsCount">
+            0 Issues
+        </div>
+</div>
+<div class="business-problems-list" id="businessProblemsList">
+<!-- JavaScript will insert problems here -->
+</div>
+</div>
+<!-- =========================================
+     AI BUSINESS INSIGHTS
+========================================= -->
+<div class="business-insights-section">
+<div class="business-insights-header">
+<div>
+<span class="section-label">
+                AI Analysis
+            </span>
+<h3>
+                Business Insights
+            </h3>
+<p>
+                DataLens analyzes your dataset and generates
+                intelligent business observations.
+            </p>
+</div>
+<div class="ai-insights-badge">
+            ✦ AI Powered
+        </div>
+</div>
+<div class="business-insights-list" id="businessInsightsList">
+<!-- JavaScript will insert insights here -->
+</div>
+</div>
+<!-- =========================================
+     SMART BUSINESS RECOMMENDATIONS
+========================================= -->
+<div class="business-recommendations-section">
+<div class="business-recommendations-header">
+<div>
+<span class="section-label">
+                Smart Actions
+            </span>
+<h3>
+                Business Recommendations
+            </h3>
+<p>
+                DataLens suggests practical actions based
+                on your detected business data.
+            </p>
+</div>
+<div class="recommendations-badge">
+            ✦ Smart Actions
+        </div>
+</div>
+<div class="business-recommendations-list" id="businessRecommendationsList">
+<!-- JavaScript will insert recommendations -->
+</div>
+</div>
+<!-- =========================================
+     BUSINESS HEALTH SCORE
+========================================= -->
+<div class="business-health-section">
+<div class="business-health-header">
+<div>
+<span class="section-label">
+                Business Intelligence
+            </span>
+<h3>
+                Overall Business Health
+            </h3>
+<p>
+                DataLens evaluates your dataset and
+                generates an overall business health score.
+            </p>
+</div>
+<div class="health-live-badge">
+            Live Analysis
+        </div>
+</div>
+<div class="business-health-card">
+<!-- SCORE -->
+<div class="business-health-score-area">
+<div class="health-score-circle">
+<div class="health-score-value" id="businessHealthScore">
+                    0
+                </div>
+<span>
+                    / 100
+                </span>
+</div>
+<div class="health-score-status">
+<span>
+                    Overall Status
+                </span>
+<strong id="businessHealthStatus">
+                    Analyzing...
+                </strong>
+</div>
+</div>
+<!-- SUMMARY -->
+<div class="business-health-summary">
+<span class="section-label">
+                Performance Summary
+            </span>
+<h4 id="businessHealthTitle">
+                Analyzing your business data...
+            </h4>
+<p id="businessHealthDescription">
+                DataLens is evaluating your uploaded
+                dataset.
+            </p>
+</div>
+</div>
+<!-- HEALTH FACTORS -->
+<div class="business-health-factors" id="businessHealthFactors">
+<!-- JavaScript will insert factors -->
+</div>
+</div>
+<!-- =========================================
+             NEXT ANALYSIS
+        ========================================== -->
+<button aria-label="Go to Revenue and Performance Analysis" class="business-next-step" id="revenueAnalysisNext" type="button">
+<div>
+<span class="next-step-label">
+                    Next
+                </span>
+<h3>
+                    Revenue &amp; Performance Analysis
+                </h3>
+<p>
+                    DataLens will analyze revenue trends,
+                    orders, profit, and business performance.
+                </p>
+</div>
+<span class="next-arrow">
+                →
+            </span>
+</button>
+</div>
+</section>
+<!-- =========================================
+             FEATURES
+        ========================================== -->
+<section class="features-section" id="features">
+<div class="container">
+<div class="section-heading">
+<span class="section-label">
+                        Features
+                    </span>
+<h2>
+                        Everything You Need To Understand Your Data
+                    </h2>
+<p>
+                        Powerful analysis tools presented in a
+                        simple and understandable interface.
+                    </p>
+</div>
+<div class="features-grid">
+<article class="feature-card">
+<div class="feature-icon">
+                            ◫
+                        </div>
+<h3>
+                            Data Preview
+                        </h3>
+<p>
+                            Quickly view your dataset, rows,
+                            columns, values, and data types.
+                        </p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+                            ◌
+                        </div>
+<h3>
+                            Smart Statistics
+                        </h3>
+<p>
+                            Understand averages, minimums,
+                            maximums, distributions, and more.
+                        </p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+                            ◢
+                        </div>
+<h3>
+                            Data Visualization
+                        </h3>
+<p>
+                            Turn numbers into clear charts and
+                            visual representations.
+                        </p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+                            ✓
+                        </div>
+<h3>
+                            Data Cleaning
+                        </h3>
+<p>
+                            Find missing values, duplicates,
+                            and common data quality problems.
+                        </p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+                            ✦
+                        </div>
+<h3>
+                            Useful Insights
+                        </h3>
+<p>
+                            Discover important patterns and
+                            trends hidden inside your dataset.
+                        </p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+                            ▤
+                        </div>
+<h3>
+                            Reports
+                        </h3>
+<p>
+                            Organize your analysis into clean,
+                            understandable reports.
+                        </p>
+</article>
+</div>
+</div>
+</section>
+<!-- =========================================
+             HOW IT WORKS
+        ========================================== -->
+<section class="how-section">
+<div class="container">
+<div class="section-heading">
+<span class="section-label">
+                        How It Works
+                    </span>
+<h2>
+                        Analyze Data In Three Simple Steps
+                    </h2>
+<p>
+                        No complicated setup. Just upload,
+                        analyze, and understand.
+                    </p>
+</div>
+<div class="steps">
+<div class="step">
+<div class="step-number">
+                            01
+                        </div>
+<h3>
+                            Upload Your Data
+                        </h3>
+<p>
+                            Upload a CSV or Excel dataset
+                            from your computer.
+                        </p>
+</div>
+<div class="step">
+<div class="step-number">
+                            02
+                        </div>
+<h3>
+                            Analyze
+                        </h3>
+<p>
+                            DataLens processes your data
+                            and generates statistics and charts.
+                        </p>
+</div>
+<div class="step">
+<div class="step-number">
+                            03
+                        </div>
+<h3>
+                            Discover Insights
+                        </h3>
+<p>
+                            Understand patterns, trends,
+                            and important information.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- =========================================
+             DATA TOOLS
+        ========================================== -->
+<section class="features-section" id="tools">
+<div class="container">
+<div class="section-heading">
+<span class="section-label">
+                        Data Tools
+                    </span>
+<h2>
+                        Explore DataLens Tools
+                    </h2>
+<p>
+                        Helpful tools for students, analysts,
+                        developers, and businesses.
+                    </p>
+</div>
+<div class="features-grid">
+<article class="feature-card">
+<div class="feature-icon">
+                            CSV
+                        </div>
+<h3>
+                            CSV Analyzer
+                        </h3>
+<p>
+                            Analyze CSV files and understand
+                            your dataset quickly.
+                        </p>
+<br/>
+<a class="sign-in" href="csv-analyzer.html">
+                            Explore →
+                        </a>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+                            XLS
+                        </div>
+<h3>
+                            Excel Analyzer
+                        </h3>
+<p>
+                            Analyze Excel spreadsheets with
+                            useful statistics and visualizations.
+                        </p>
+<br/>
+<a class="sign-in" href="excel-analyzer.html">
+                            Explore →
+                        </a>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+                            %
+                        </div>
+<h3>
+                            Statistics Calculator
+                        </h3>
+<p>
+                            Calculate useful statistical
+                            values from your data.
+                        </p>
+<br/>
+<a class="sign-in" href="statistical-calculator.html">Open Calculator →</a>
+</article>
+</div>
+</div>
+</section>
+<!-- =========================================
+             SEO CONTENT
+        ========================================== -->
+<section class="seo-section">
+<div class="container">
+<div class="seo-content">
+<h2>
+                        Free Online Data Analysis Tool
+                    </h2>
+<p>
+                        DataLens is designed to make data analysis
+                        easier, faster, and more understandable.
+                        Instead of manually examining large
+                        spreadsheets, users can upload their data
+                        and explore important information through
+                        statistics and visualizations.
+                    </p>
+<h3>
+                        Analyze CSV and Excel Data
+                    </h3>
+<p>
+                        Working with CSV and Excel files can become
+                        difficult when datasets contain thousands
+                        of rows. DataLens helps organize the analysis
+                        process by providing a simple interface for
+                        exploring datasets.
+                    </p>
+<h3>
+                        Understand Your Data With Visualizations
+                    </h3>
+<p>
+                        Charts can make patterns and trends easier
+                        to recognize. DataLens is designed to turn
+                        numerical information into clear visual
+                        representations that are easier to understand.
+                    </p>
+<h3>
+                        Simple Data Analysis For Everyone
+                    </h3>
+<p>
+                        Whether you are a student learning data
+                        science, an analyst working with spreadsheets,
+                        or a business owner exploring information,
+                        DataLens aims to provide an accessible way
+                        to work with data.
+                    </p>
+</div>
+</div>
+</section>
+<!-- =========================================
+             FAQ
+        ========================================== -->
+<section class="faq-section" id="faq">
+<div class="container">
+<div class="section-heading">
+<span class="section-label">
+                        FAQ
+                    </span>
+<h2>
+                        Frequently Asked Questions
+                    </h2>
+</div>
+<div class="faq-container">
+<details class="faq-item">
+<summary>
+                            What is DataLens?
+                        </summary>
+<p>
+                            DataLens is an online data analysis
+                            platform designed to help users explore
+                            datasets through statistics,
+                            visualizations, and insights.
+                        </p>
+</details>
+<details class="faq-item">
+<summary>
+                            Can I analyze CSV files?
+                        </summary>
+<p>
+                            Yes. DataLens is being designed to
+                            support CSV analysis, including data
+                            previews, statistics, charts, and
+                            insights.
+                        </p>
+</details>
+<details class="faq-item">
+<summary>
+                            Can I analyze Excel files?
+                        </summary>
+<p>
+                            Yes. Excel analysis will be supported
+                            through the DataLens Excel Analyzer.
+                        </p>
+</details>
+<details class="faq-item">
+<summary>
+                            Do I need data analysis experience?
+                        </summary>
+<p>
+                            No. DataLens is designed with a simple
+                            interface so beginners can understand
+                            their data more easily.
+                        </p>
+</details>
+</div>
+</div>
+</section>
+<!-- =========================================
+             CTA
+        ========================================== -->
+<section class="cta-section">
+<div class="container">
+<div class="cta-box">
+<h2>
+                        Ready To Explore Your Data?
+                    </h2>
+<p>
+                        Upload your dataset and start turning
+                        raw numbers into understandable insights.
+                    </p>
+<a class="primary-button" href="#upload">
+                        Start Analyzing
+                        <span>→</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- =========================================
+         FOOTER
+    ========================================== -->
+<footer id="blog">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="logo" href="index.html">
+<span class="logo-icon">
+<span></span>
+<span></span>
+<span></span>
+</span>
+<span>DataLens</span>
+</a>
+<p>
+                        A simple and powerful platform for
+                        understanding data through analysis,
+                        visualization, and insights.
+                    </p>
+</div>
+<div class="footer-column">
+<h4>
+                        Product
+                    </h4>
+<a href="csv-analyzer.html">
+                        CSV Analyzer
+                    </a>
+<a href="excel-analyzer.html">
+                        Excel Analyzer
+                    </a>
+<a href="index.html#features">
+                        Features
+                    </a>
+<a href="data-tools.html">
+                        Data Tools
+                    </a>
+</div>
+<div class="footer-column">
+<h4>
+                        Resources
+                    </h4>
+<a href="blog.html">
+                        Blog
+                    </a>
+<span aria-disabled="true" class="footer-link-unavailable">Data Guides — coming soon</span>
+<span aria-disabled="true" class="footer-link-unavailable">Documentation — coming soon</span>
+<a href="index.html#faq">
+                        FAQ
+                    </a>
+</div>
+<div class="footer-column">
+<h4>
+                        Company
+                    </h4>
+<span aria-disabled="true" class="footer-link-unavailable">About — coming soon</span>
+<span aria-disabled="true" class="footer-link-unavailable">Contact — coming soon</span>
+<span aria-disabled="true" class="footer-link-unavailable">Privacy — coming soon</span>
+<span aria-disabled="true" class="footer-link-unavailable">Terms — coming soon</span>
+</div>
+</div>
+<div class="footer-bottom">
+<span>
+                    © 2026 DataLens. All rights reserved.
+                </span>
+<span>
+                    Built for smarter data analysis.
+                </span>
+</div>
+</div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read practical DataLens guides about CSV files, spreadsheet data cleaning, descriptive statistics, and data visualization.">
+    <meta name="robots" content="index, follow">
+    <title>DataLens Blog | Data Analysis Guides</title>
+    <link rel="canonical" href="https://your-domain.com/blog.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#F5F9FF">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/content-pages.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo" aria-label="DataLens home"><span class="logo-icon"><span></span><span></span><span></span></span><span>DataLens</span></a>
+        <nav class="nav-menu" id="primary-navigation" aria-label="Main navigation">
+            <a href="index.html">Home</a><a href="csv-analyzer.html">CSV Analyzer</a><a href="excel-analyzer.html">Excel Analyzer</a><a href="statistical-calculator.html">Statistical Calculator</a><a href="data-tools.html">Data Tools</a><a href="blog.html" class="active" aria-current="page">Blog</a>
+        </nav>
+        <div class="nav-actions"><a href="sign-in.html" class="sign-in">Sign In</a><a href="sign-up.html" class="sign-up">Sign Up</a></div>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+    </div>
+</header>
+<main>
+    <section class="content-hero">
+        <div class="container content-hero-inner">
+            <span class="content-eyebrow">DataLens knowledge hub</span>
+            <h1>Understand data, one idea at a time.</h1>
+            <p>Practical, beginner-friendly reading about spreadsheets, data quality, statistics, and visual storytelling.</p>
+        </div>
+    </section>
+    <section class="content-main" id="guides">
+        <div class="container">
+            <div class="content-section-heading">
+                <span class="content-eyebrow">Latest guides</span>
+                <h2>Learn the foundations of better analysis</h2>
+                <p>These introductory guides explain useful concepts and give you a clear starting point for working with your own datasets.</p>
+            </div>
+            <div class="content-grid">
+                <article class="content-card">
+                    <div class="content-meta"><span class="content-tag">CSV basics</span><span>Beginner guide</span></div>
+                    <h3>What is a CSV file and when should you use it?</h3>
+                    <p>Understand rows, columns, delimiters, headers, and the situations where CSV is a convenient format for sharing tabular data.</p>
+                    <a class="card-link" href="#csv-basics">Read guide →</a>
+                </article>
+                <article class="content-card">
+                    <div class="content-meta"><span class="content-tag">Data quality</span><span>Practical guide</span></div>
+                    <h3>How to prepare spreadsheet data for analysis</h3>
+                    <p>Learn how to spot inconsistent labels, blank cells, duplicate records, and values that should be checked before calculating.</p>
+                    <a class="card-link" href="#data-cleaning">Read guide →</a>
+                </article>
+                <article class="content-card">
+                    <div class="content-meta"><span class="content-tag">Visualization</span><span>Learning guide</span></div>
+                    <h3>Choosing a chart that communicates clearly</h3>
+                    <p>Explore when to use bar, line, and pie charts, and why chart choice should follow the question and the data.</p>
+                    <a class="card-link" href="#chart-choice">Read guide →</a>
+                </article>
+            </div>
+            <div class="article-list" style="margin-top: 38px;">
+                <article class="article-card" id="csv-basics">
+                    <div class="content-meta"><span class="content-tag">CSV basics</span><span>DataLens learning guide</span></div>
+                    <h2>What is a CSV file and when should you use it?</h2>
+                    <p>A CSV (comma-separated values) file stores tabular information as text. Each line generally represents a record, while separators divide the fields within that record. The first row is often used for column names, although that convention depends on the file.</p>
+                    <h3>Why people use CSV</h3>
+                    <ul><li>It is a simple text format that many spreadsheet and data tools can read.</li><li>It is useful for exchanging tables between different applications.</li><li>It can be inspected with a text editor when you need to understand the raw structure.</li></ul>
+                    <h3>What to check before analysis</h3>
+                    <p>Confirm that the delimiter is consistent, headers are meaningful, quoted values are interpreted correctly, and rows have the expected number of fields. A comma inside a quoted cell is part of the value, not necessarily a new column.</p>
+                    <div class="content-note">Tip: Keep an untouched copy of the source file before cleaning or transforming a dataset.</div>
+                </article>
+                <article class="article-card" id="data-cleaning">
+                    <div class="content-meta"><span class="content-tag">Data quality</span><span>DataLens learning guide</span></div>
+                    <h2>How to prepare spreadsheet data for analysis</h2>
+                    <p>Analysis is only as dependable as the data being analyzed. Before calculating summaries, inspect the structure and decide how missing, inconsistent, or duplicated records should be treated.</p>
+                    <h3>A practical review checklist</h3>
+                    <ul><li>Use one clear header row and avoid merged cells in the data table.</li><li>Check whether dates, numbers, and text values use consistent formats.</li><li>Identify blank cells and distinguish genuinely missing values from meaningful zeroes.</li><li>Review possible duplicate records using an appropriate identifier.</li><li>Look for extra spaces and inconsistent category labels.</li></ul>
+                    <p>Do not automatically replace every blank or invalid value with zero. Zero is a real value and can change totals, averages, and conclusions. Record the cleaning decisions so another person can understand how the dataset was prepared.</p>
+                </article>
+                <article class="article-card" id="chart-choice">
+                    <div class="content-meta"><span class="content-tag">Visualization</span><span>DataLens learning guide</span></div>
+                    <h2>Choosing a chart that communicates clearly</h2>
+                    <p>A chart should answer a question, not simply decorate a report. Start by deciding whether you want to compare categories, show change over time, or communicate parts of a whole.</p>
+                    <h3>Common starting points</h3>
+                    <ul><li><strong>Bar chart:</strong> useful for comparing values across categories.</li><li><strong>Line chart:</strong> useful for showing a sequence or trend, especially over time.</li><li><strong>Pie chart:</strong> can show a small number of parts that make up one whole when the categories are mutually exclusive.</li></ul>
+                    <p>Use clear labels, include units, avoid unnecessary visual effects, and check whether missing values or a truncated time range could make the chart misleading. If the data does not support a meaningful chart, a simple table may be clearer.</p>
+                </article>
+            </div>
+            <aside class="content-callout">
+                <h2>Ready to put these ideas into practice?</h2>
+                <p>Open a DataLens workspace and explore a dataset using the tool that fits your file.</p>
+                <a class="content-button" href="data-tools.html">Explore Data Tools</a>
+            </aside>
+        </div>
+    </section>
+</main>
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon"><span></span><span></span><span></span></span><span>DataLens</span></a><p>A simple and powerful platform for understanding data through analysis, visualization, and insights.</p></div>
+            <div class="footer-column"><h4>Product</h4><a href="csv-analyzer.html">CSV Analyzer</a><a href="excel-analyzer.html">Excel Analyzer</a><a href="statistical-calculator.html">Statistical Calculator</a><a href="data-tools.html">Data Tools</a></div>
+            <div class="footer-column"><h4>Resources</h4><a href="blog.html">Blog</a><a href="blog.html#guides">Data Guides</a><a href="index.html#faq">FAQ</a></div>
+            <div class="footer-column"><h4>Account</h4><a href="sign-in.html">Sign In</a><a href="sign-up.html">Sign Up</a></div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 DataLens. All rights reserved.</span><span>Built for smarter data analysis.</span></div>
+    </div>
+</footer>
+<script src="js/content-pages.js" defer></script>
+</body>
+</html>

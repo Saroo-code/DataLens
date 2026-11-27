@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Free Excel Analyzer Online | DataLens</title>
+<meta content="Analyze Excel workbooks with DataLens. Explore sheets, preview rows, and review available data summaries." name="description"/>
+<meta content="Excel analyzer, free Excel analyzer, analyze Excel online, XLSX analyzer, XLS analyzer, Excel data analysis, spreadsheet analyzer" name="keywords"/>
+<meta content="DataLens" name="author"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://your-domain.com/excel-analyzer.html" rel="canonical"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Main CSS -->
+<link href="css/style.css" rel="stylesheet"/>
+<!-- Excel Analyzer CSS -->
+<link href="css/excel-analyzer.css" rel="stylesheet"/>
+<!-- Excel Analyzer SEO Schema -->
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "DataLens Excel Analyzer",
+        "url": "https://your-domain.com/excel-analyzer.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Free online Excel analyzer for spreadsheet data analysis.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+<meta content="website" property="og:type"/><meta content="Free Excel Analyzer Online | DataLens" property="og:title"/><meta content="Analyze Excel workbooks with DataLens. Explore sheets, preview rows, and review available data summaries." property="og:description"/><meta content="https://your-domain.com/excel-analyzer.html" property="og:url"/><meta content="summary" name="twitter:card"/><meta content="Free Excel Analyzer Online | DataLens" name="twitter:title"/><meta content="Analyze Excel workbooks with DataLens. Explore sheets, preview rows, and review available data summaries." name="twitter:description"/></head>
+<body class="analyzer-page">
+<!-- =========================================
+         NAVBAR
+    ========================================== -->
+<header class="navbar">
+<div class="container navbar-inner">
+<a aria-label="DataLens Home" class="logo" href="index.html">
+<span class="logo-icon">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2"></circle>
+<path d="M14.5 14.5L20 20" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M7.5 11.5V8.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+<path d="M10 11.5V7" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+<path d="M12.5 11.5V9" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</span>
+<span>DataLens</span>
+</a>
+<nav class="nav-menu">
+<a href="index.html">
+                    Home
+                </a>
+<a href="csv-analyzer.html">
+                    CSV Analyzer
+                </a>
+<a class="active" href="excel-analyzer.html">
+                    Excel Analyzer
+                </a>
+<a href="statistical-calculator.html">
+Statistical Calculator
+</a>
+<a href="index.html#features">
+                    Features
+                </a>
+<a href="index.html#faq">
+                    FAQ
+                </a>
+
+
+<a href="data-tools.html">Data Tools</a><a href="blog.html">Blog</a><a href="sign-in.html">Sign In</a><a href="sign-up.html">Sign Up</a></nav>
+<div class="nav-actions">
+<a class="btn btn-primary" href="excel-analyzer.html">
+                    Analyze Excel
+                </a>
+</div>
+<button aria-label="Open navigation menu" class="menu-toggle" type="button">
+                ☰
+            </button>
+</div>
+</header>
+<!-- =========================================
+         MAIN
+    ========================================== -->
+<main>
+<!-- =====================================
+             HERO
+        ====================================== -->
+<section class="analyzer-hero">
+<div class="container">
+<div class="analyzer-badge">
+<span>✦</span>
+
+                    Free Excel Data Analysis Tool
+
+                </div>
+<h1>
+
+                    Analyze Your
+                    <span>Excel Data</span>
+                    Instantly
+
+                </h1>
+<p>
+
+                    Upload an Excel file and DataLens will help
+                    you understand your spreadsheet with statistics,
+                    tables and data insights.
+
+                </p>
+</div>
+</section>
+<!-- =====================================
+             UPLOAD SECTION
+        ====================================== -->
+<section>
+<div class="analyzer-container">
+<div class="excel-upload-card">
+<div class="excel-upload-area" id="excelUploadArea">
+<div class="upload-icon">
+                            ↑
+                        </div>
+<h2>
+                            Upload Your Excel File
+                        </h2>
+<p>
+
+                            Drag and drop your Excel file here
+                            or select a file from your computer.
+
+                        </p>
+<input accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden="" id="excelFileInput" type="file"/>
+<button class="upload-button" id="excelUploadButton" type="button">
+
+                            Choose Excel File
+
+                        </button>
+<div class="supported-files">
+
+                            Supported formats:
+                            <strong>.XLS</strong>
+                            and
+                            <strong>.XLSX</strong>
+</div>
+</div>
+<!-- FILE INFO -->
+<div class="file-info" id="excelFileInfo">
+<div>
+<div class="file-name" id="excelFileName">
+                                No file selected
+                            </div>
+</div>
+<div class="file-status" id="excelFileStatus">
+                            Ready
+                        </div>
+</div>
+<!-- ERROR -->
+<div class="message-box error" id="excelErrorMessage"></div>
+</div>
+<!-- =================================
+                     SHEET SELECTOR
+                ================================== -->
+<div class="sheet-selector-card" id="sheetSelectorCard">
+<div class="sheet-selector-content">
+<div>
+<h3>
+                                Select Worksheet
+                            </h3>
+<p>
+                                Choose which worksheet you want to analyze.
+                            </p>
+</div>
+<select aria-label="Select Excel worksheet" id="sheetSelector">
+</select>
+</div>
+</div>
+<!-- =================================
+                     ANALYSIS
+                ================================== -->
+<div class="analysis-area" id="excelAnalysisArea">
+<div class="analysis-title">
+<h2>
+                            Excel Data Overview
+                        </h2>
+<p>
+                            A quick overview of your uploaded spreadsheet.
+                        </p>
+</div>
+<!-- STATISTICS -->
+<div class="stat-grid">
+<div class="stat-card">
+<div class="stat-card-label">
+                                Total Rows
+                            </div>
+<div class="stat-card-value" id="excelTotalRows">
+                                0
+                            </div>
+</div>
+<div class="stat-card">
+<div class="stat-card-label">
+                                Total Columns
+                            </div>
+<div class="stat-card-value" id="excelTotalColumns">
+                                0
+                            </div>
+</div>
+<div class="stat-card">
+<div class="stat-card-label">
+                                Numeric Columns
+                            </div>
+<div class="stat-card-value" id="excelNumericColumns">
+                                0
+                            </div>
+</div>
+<div class="stat-card">
+<div class="stat-card-label">
+                                Missing Values
+                            </div>
+<div class="stat-card-value" id="excelMissingValues">
+                                0
+                            </div>
+</div>
+</div>
+<!-- =================================
+                         DETAILED STATISTICS
+                    ================================== -->
+<div class="detailed-statistics" id="excelDetailedStatistics">
+<div class="analysis-title">
+<h2>
+                                Detailed Statistics
+                            </h2>
+<p>
+                                Statistical summary of your numeric columns.
+                            </p>
+</div>
+<div class="statistics-table-card">
+<div class="statistics-table-wrapper">
+<table class="statistics-table">
+<thead>
+<tr>
+<th>Column</th>
+<th>Count</th>
+<th>Average</th>
+<th>Minimum</th>
+<th>Maximum</th>
+<th>Median</th>
+</tr>
+</thead>
+<tbody id="excelStatisticsTableBody">
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- =================================
+                         AUTOMATIC INSIGHTS
+                    ================================== -->
+<div class="automatic-insights" id="excelInsightsSection">
+<div class="analysis-title">
+<h2>
+                                Automatic Data Insights
+                            </h2>
+<p>
+                                Key observations generated from your Excel data.
+                            </p>
+</div>
+<div class="insights-grid" id="excelInsightsGrid">
+<!-- Insights will be generated by JavaScript -->
+</div>
+</div>
+<!-- =================================
+                         CHARTS
+                    ================================== -->
+<div class="charts-section" id="excelChartsSection">
+<div class="analysis-title">
+<h2>
+                                Data Charts
+                            </h2>
+<p>
+                                Visualize your Excel data.
+                            </p>
+</div>
+<div class="chart-card">
+<div class="chart-header">
+<div>
+<h3 id="excelChartTitle">
+                                        Column Overview
+                                    </h3>
+<p>
+                                        Select a numeric column and chart type to visualize.
+                                    </p>
+</div>
+<div class="chart-controls">
+<select aria-label="Select column for chart" id="excelChartColumnSelector">
+</select>
+<select aria-label="Select chart type" id="excelChartTypeSelector">
+<option value="bar">
+                                            Bar Chart
+                                        </option>
+<option value="line">
+                                            Line Chart
+                                        </option>
+<option value="pie">
+                                            Pie Chart
+                                        </option>
+</select>
+</div>
+</div>
+<!-- CHART -->
+<div class="chart-container">
+<canvas id="excelDataChart"></canvas>
+</div>
+<!-- CHART DOWNLOAD BUTTONS -->
+<div class="chart-download-actions">
+<button class="download-chart-btn" id="downloadExcelChartBtn" type="button">
+                                    Download PNG
+                                </button>
+<button class="download-chart-btn" id="downloadExcelChartPDFBtn" type="button">
+                                    Download PDF
+                                </button>
+</div>
+</div>
+</div>
+<!-- =================================
+                         DATA PREVIEW
+                    ================================== -->
+<div class="data-preview-card">
+<div class="preview-header">
+<div>
+<h3>
+                                    Data Preview
+                                </h3>
+<p class="preview-sheet-name" id="excelSheetName">
+                                    Worksheet
+                                </p>
+</div>
+<span id="excelPreviewInfo">
+                                First 10 rows
+                            </span>
+</div>
+<div class="table-wrapper">
+<table class="data-table">
+<thead id="excelTableHead"></thead>
+<tbody id="excelTableBody"></tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- =================================
+                     SEO CONTENT
+                ================================== -->
+<section class="excel-seo-section">
+<h2>
+                        Free Online Excel Analyzer
+                    </h2>
+<p>
+
+                        DataLens is a free online Excel analyzer
+                        that helps you understand spreadsheet data
+                        quickly. Upload an XLS or XLSX file and
+                        explore its rows, columns, numeric data,
+                        missing values and data preview.
+
+                    </p>
+<h3>
+                        What is an Excel Analyzer?
+                    </h3>
+<p>
+
+                        An Excel analyzer is a tool that reads
+                        spreadsheet data and helps users understand
+                        the structure and information contained
+                        inside an Excel workbook.
+
+                    </p>
+<h3>
+                        Analyze Excel Data Online
+                    </h3>
+<p>
+
+                        DataLens allows you to upload an Excel
+                        spreadsheet and view important information
+                        from your worksheet in a simple and
+                        easy-to-understand format.
+
+                    </p>
+<h3>
+                        Free XLSX Data Analysis
+                    </h3>
+<p>
+
+                        DataLens provides a simple way to start
+                        analyzing XLS and XLSX datasets online
+                        without requiring complicated spreadsheet
+                        analysis software.
+
+                    </p>
+</section>
+</div>
+</section>
+</main>
+<!-- =========================================
+         FOOTER
+    ========================================== -->
+<footer class="footer">
+<div class="container footer-inner">
+<div class="footer-brand">
+<a class="logo" href="index.html">
+<span class="logo-icon">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2"></circle>
+<path d="M14.5 14.5L20 20" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</span>
+<span>
+                        DataLens
+                    </span>
+</a>
+<p>
+                    Simple, powerful data analysis for everyone.
+                </p>
+</div>
+<div class="footer-links">
+<a href="index.html">
+                    Home
+                </a>
+<a href="csv-analyzer.html">
+                    CSV Analyzer
+                </a>
+<a href="excel-analyzer.html">
+                    Excel Analyzer
+                </a>
+</div>
+</div>
+<div class="footer-bottom">
+<div class="container">
+<span>
+                    © 2026 DataLens. All rights reserved.
+                </span>
+</div>
+</div>
+</footer>
+<!-- =========================================
+         LIBRARIES
+    ========================================== -->
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<!-- SheetJS -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- DataLens JavaScript -->
+<script src="js/script.js"></script>
+<script src="js/excel-analyzer.js"></script>
+</body>
+</html>

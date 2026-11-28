@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace https://your-domain.com with the verified production domain before deployment. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://your-domain.com/</loc></url>
-  <url><loc>https://your-domain.com/csv-analyzer.html</loc></url>
-  <url><loc>https://your-domain.com/excel-analyzer.html</loc></url>
-  <url><loc>https://your-domain.com/statistical-calculator.html</loc></url>
-  <url><loc>https://your-domain.com/data-tools.html</loc></url>
-  <url><loc>https://your-domain.com/blog.html</loc></url>
+  <url><loc>https://datalens-tau-rouge.vercel.app/</loc></url>
+  <url><loc>https://datalens-tau-rouge.vercel.app/csv-analyzer.html</loc></url>
+  <url><loc>https://datalens-tau-rouge.vercel.app/excel-analyzer.html</loc></url>
+  <url><loc>https://datalens-tau-rouge.vercel.app/statistical-calculator.html</loc></url>
+  <url><loc>https://datalens-tau-rouge.vercel.app/data-tools.html</loc></url>
+  <url><loc>https://datalens-tau-rouge.vercel.app/blog.html</loc></url>
 </urlset>

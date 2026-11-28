@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Replace the placeholder with the verified production domain before deployment.
-Sitemap: https://datalens-neon.vercel.app/sitemap.xml
+Sitemap: https://datalens-tau-rouge.vercel.app/sitemap.xml
